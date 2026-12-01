@@ -12,6 +12,15 @@ archive_policy:
   mid_month_refresh_day: 15
 
 crawlers:
+  hkie:
+    label: "HKIE Structural Division"
+    schedule:
+      enabled: true
+      interval_days: 1
+    pages:
+      apsec:
+        page_url: "https://www.hkie-st.org/library/summary-of-items-discussed-in-apsec/"
+
   # ============================================================================
   # HKSAR - HKSAR Press Releases
   # ============================================================================
