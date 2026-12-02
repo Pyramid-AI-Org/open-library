@@ -1,8 +1,8 @@
 Input: data-worktree/data/latest/urls.jsonl
-Total records: 85034 (parse_errors=0)
+Total records: 85339 (parse_errors=0)
 
 Records by source:
-- annual_digest: 206 (0.2%)
+- annual_digest: 420 (0.5%)
 - approved_planning_briefs: 117 (0.1%)
 - archsd_practices_and_guidelines: 53 (0.1%)
 - archsd_technical_documents: 137 (0.2%)
@@ -14,10 +14,10 @@ Records by source:
 - bd_document_sweep: 381 (0.4%)
 - beeo_codes_guidelines: 40 (0.0%)
 - cedd_ceo_publications: 10 (0.0%)
-- cedd_document_sweep: 461 (0.5%)
+- cedd_document_sweep: 462 (0.5%)
 - cedd_eacsb_handbook: 1 (0.0%)
 - cedd_geo_publications: 1256 (1.5%)
-- cedd_standards_spec_handbooks_cost: 284 (0.3%)
+- cedd_standards_spec_handbooks_cost: 285 (0.3%)
 - cedd_technical_circulars: 21 (0.0%)
 - central_data_bank: 18 (0.0%)
 - ceo_and_port_works: 51 (0.1%)
@@ -36,7 +36,7 @@ Records by source:
 - devb_document_sweep: 261 (0.3%)
 - devb_general_circulars: 3 (0.0%)
 - devb_planning_and_lands_technical_circulars: 4 (0.0%)
-- devb_press_releases: 3738 (4.4%)
+- devb_press_releases: 3742 (4.4%)
 - devb_publications: 1654 (1.9%)
 - devb_speeches_and_presentations: 506 (0.6%)
 - devb_works_technical_circulars_um: 348 (0.4%)
@@ -99,7 +99,8 @@ Records by source:
 - had.legislation: 24 (0.0%)
 - had.licensing_guides: 5 (0.0%)
 - herbarium: 3348 (3.9%)
-- hksar_press_releases: 45429 (53.4%)
+- hkie.apsec: 39 (0.0%)
+- hksar_press_releases: 45477 (53.3%)
 - hyd_document_sweep: 266 (0.3%)
 - hyd_standard_drawings: 575 (0.7%)
 - hyd_technical_documents: 363 (0.4%)
@@ -148,12 +149,12 @@ Records by source:
 - technical_guidance: 3 (0.0%)
 - technical_manuals: 17 (0.0%)
 - technical_papers_published_by_dsd: 104 (0.1%)
-- tel_directory: 16962 (19.9%)
+- tel_directory: 16958 (19.9%)
 - third_comprehensive_study: 11 (0.0%)
 - transport_planning: 22 (0.0%)
 - water_efficiency_labelling_scheme: 31 (0.0%)
 - water_safety_plan_for_buildings: 11 (0.0%)
-- water_safety_plan_subsidy_scheme: 16 (0.0%)
+- water_safety_plan_subsidy_scheme: 18 (0.0%)
 - works_of_minor_nature: 1 (0.0%)
 - wsd.legislation: 4 (0.0%)
 - wsd_document_sweep: 121 (0.1%)
@@ -171,7 +172,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 59
   - www.cic.hk: 3
@@ -201,7 +202,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.epd.gov.hk: 2
   - www.cmab.gov.hk: 1
@@ -228,7 +229,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 52
   - www.labour.gov.hk: 3
@@ -256,7 +257,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.epd.gov.hk: 40
   - www.eeb.gov.hk: 1
@@ -283,7 +284,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.epd.gov.hk: 41
   - www.legco.gov.hk: 5
@@ -312,7 +313,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.epd.gov.hk: 270
   - www.wastereduction.gov.hk: 13
@@ -354,7 +355,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.eeb.gov.hk: 12
   - www.epd.gov.hk: 1
@@ -381,7 +382,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.emsd.gov.hk: 504
   - bestpractice.emsd.gov.hk: 29
@@ -413,7 +414,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 70
   - www.buildingmgt.gov.hk: 1
@@ -441,7 +442,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.epd.gov.hk: 14
   - egazette.gld.gov.hk: 5
@@ -472,7 +473,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.epd.gov.hk: 16
 - top url extensions:
@@ -500,7 +501,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 16
   - www.fehd.gov.hk: 2
@@ -529,7 +530,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 19
   - www.gld.gov.hk: 1
@@ -558,7 +559,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.labour.gov.hk: 515
   - www.fdh.labour.gov.hk: 10
@@ -588,7 +589,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.emsd.gov.hk: 5
   - www.legco.gov.hk: 2
@@ -615,7 +616,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 374
   - brplatform.org.hk: 2
@@ -649,7 +650,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 4
 - top url extensions:
@@ -675,7 +676,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.wsd.gov.hk: 120
   - www.itc.gov.hk: 1
@@ -705,7 +706,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - bestpractice.emsd.gov.hk: 4
   - re.emsd.gov.hk: 2
@@ -733,7 +734,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.hkfsd.gov.hk: 243
   - es.hkfsd.gov.hk: 4
@@ -762,7 +763,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.archsd.gov.hk: 53
 - top url extensions:
@@ -788,7 +789,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.archsd.gov.hk: 137
 - top url extensions:
@@ -816,7 +817,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=364 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 389
 - top url extensions:
@@ -852,7 +853,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 346
 - top url extensions:
@@ -878,7 +879,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 54
 - top url extensions:
@@ -910,7 +911,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=6 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 28
   - www.labour.gov.hk: 3
@@ -943,7 +944,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 84
 - top url extensions:
@@ -969,7 +970,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 265
 - top url extensions:
@@ -995,7 +996,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 472
 - top url extensions:
@@ -1023,7 +1024,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.bd.gov.hk: 18
 - top url extensions:
@@ -1049,7 +1050,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.cedd.gov.hk: 27
   - www.bd.gov.hk: 1
@@ -1076,7 +1077,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.cedd.gov.hk: 10
 - top url extensions:
@@ -1103,7 +1104,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.cedd.gov.hk: 1256
 - top url extensions:
@@ -1130,7 +1131,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.cedd.gov.hk: 51
 - top url extensions:
@@ -1146,36 +1147,36 @@ Per-source schema and validation summary:
   - discovered_from: https://www.cedd.gov.hk/eng/publications/ceo/pwdm/manu-pwdm3/index.html (10), https://www.cedd.gov.hk/eng/publications/ceo/pwdm/manu-pwdm4/index.html (9), https://www.cedd.gov.hk/eng/publications/ceo/pwdm/manu-pwdm5/index.html (8)
 
 [cedd_document_sweep]
-- records: 461 | unique_urls: 461 | dup_url_hits: 0
+- records: 462 | unique_urls: 462 | dup_url_hits: 0
 - issues: errors=0 warnings=40
 - required field quality (missing/null/invalid):
   - url: missing=0 null=0 invalid=0
   - name: missing=0 null=0 invalid=0
   - discovered_at_utc: missing=0 null=0 invalid=0
-  - publish_date: missing=0 null=461 invalid=0
+  - publish_date: missing=0 null=462 invalid=0
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
-  - www.cedd.gov.hk: 461
+  - www.cedd.gov.hk: 462
 - top url extensions:
-  - .pdf: 447
+  - .pdf: 448
   - .xlsx: 11
   - .docx: 2
   - .doc: 1
 - top-level key signatures (urls.jsonl record format):
-  - count=461 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
+  - count=462 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
 - meta key signatures:
-  - count=461 meta_keys=['discovered_from']
+  - count=462 meta_keys=['discovered_from']
 - meta schema variants: 1
 - most common meta keys:
-  - discovered_from: 461
+  - discovered_from: 462
 - top scalar meta values (sample):
   - discovered_from: https://www.cedd.gov.hk/eng/publications/eacsb-handbook/index.html (171), https://www.cedd.gov.hk/eng/publications/standards-spec-handbooks-cost/bim-ob... (41), https://www.cedd.gov.hk/eng/publications/standards-spec-handbooks-cost/stan-g... (34)
 
 [cedd_standards_spec_handbooks_cost]
-- records: 284 | unique_urls: 284 | dup_url_hits: 0
+- records: 285 | unique_urls: 285 | dup_url_hits: 0
 - issues: errors=0 warnings=24
 - required field quality (missing/null/invalid):
   - url: missing=0 null=0 invalid=0
@@ -1185,22 +1186,22 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
-  - www.cedd.gov.hk: 284
+  - www.cedd.gov.hk: 285
 - top url extensions:
-  - .pdf: 284
+  - .pdf: 285
 - top-level key signatures (urls.jsonl record format):
-  - count=284 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
+  - count=285 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
 - meta key signatures:
   - count=268 meta_keys=['discovered_from']
-  - count=16 meta_keys=['discovered_from', 'issue_date']
+  - count=17 meta_keys=['discovered_from', 'issue_date']
 - meta schema variants: 2
 - most common meta keys:
-  - discovered_from: 284
-  - issue_date: 16
+  - discovered_from: 285
+  - issue_date: 17
 - top scalar meta values (sample):
-  - discovered_from: https://www.cedd.gov.hk/eng/publications/standards-spec-handbooks-cost/stan-d... (229), https://www.cedd.gov.hk/eng/publications/standards-spec-handbooks-cost/stan-p... (16), https://www.cedd.gov.hk/eng/publications/standards-spec-handbooks-cost/index.... (8)
+  - discovered_from: https://www.cedd.gov.hk/eng/publications/standards-spec-handbooks-cost/stan-d... (229), https://www.cedd.gov.hk/eng/publications/standards-spec-handbooks-cost/stan-p... (17), https://www.cedd.gov.hk/eng/publications/standards-spec-handbooks-cost/index.... (8)
   - issue_date: 18 November 2025 (4), 23 December 2024 (3), 27 July 2026 (2)
 
 [cedd_eacsb_handbook]
@@ -1214,7 +1215,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.cedd.gov.hk: 1
 - top url extensions:
@@ -1240,7 +1241,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.cedd.gov.hk: 21
 - top url extensions:
@@ -1256,7 +1257,7 @@ Per-source schema and validation summary:
   - discovered_from: https://www.cedd.gov.hk/eng/publications/technical-circulars/index.html (21)
 
 [devb_press_releases]
-- records: 3738 | unique_urls: 3738 | dup_url_hits: 0
+- records: 3742 | unique_urls: 3742 | dup_url_hits: 0
 - issues: errors=0 warnings=0
 - required field quality (missing/null/invalid):
   - url: missing=0 null=0 invalid=0
@@ -1266,22 +1267,22 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
-  - www.devb.gov.hk: 3738
+  - www.devb.gov.hk: 3742
 - top url extensions:
-  - .html: 3738
+  - .html: 3742
 - top-level key signatures (urls.jsonl record format):
-  - count=3738 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
+  - count=3742 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
 - meta key signatures:
-  - count=3738 meta_keys=['discovered_from', 'locale']
+  - count=3742 meta_keys=['discovered_from', 'locale']
 - meta schema variants: 1
 - most common meta keys:
-  - discovered_from: 3738
-  - locale: 3738
+  - discovered_from: 3742
+  - locale: 3742
 - top scalar meta values (sample):
   - discovered_from: https://www.devb.gov.hk/en/publications_and_press_releases/press/index_year_2... (20), https://www.devb.gov.hk/en/publications_and_press_releases/press/index_year_2... (20), https://www.devb.gov.hk/en/publications_and_press_releases/press/index_year_2... (20)
-  - locale: tc (2023), en (1715)
+  - locale: tc (2025), en (1717)
 
 [devb_speeches_and_presentations]
 - records: 506 | unique_urls: 506 | dup_url_hits: 0
@@ -1294,7 +1295,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.devb.gov.hk: 506
 - top url extensions:
@@ -1322,7 +1323,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.devb.gov.hk: 1654
 - top url extensions:
@@ -1350,7 +1351,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.devb.gov.hk: 260
   - www.wsd.gov.hk: 1
@@ -1380,7 +1381,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.devb.gov.hk: 3
 - top url extensions:
@@ -1408,7 +1409,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.devb.gov.hk: 4
 - top url extensions:
@@ -1438,7 +1439,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.devb.gov.hk: 348
 - top url extensions:
@@ -1465,49 +1466,49 @@ Per-source schema and validation summary:
   - revision_year: null (304), 2021 (16), 2023 (7)
 
 [tel_directory]
-- records: 16962 | unique_urls: 16962 | dup_url_hits: 0
-- issues: errors=0 warnings=0
+- records: 16958 | unique_urls: 16958 | dup_url_hits: 0
+- issues: errors=0 warnings=1
 - required field quality (missing/null/invalid):
   - url: missing=0 null=0 invalid=0
   - name: missing=0 null=0 invalid=0
   - discovered_at_utc: missing=0 null=0 invalid=0
-  - publish_date: missing=0 null=16962 invalid=0
+  - publish_date: missing=0 null=16958 invalid=0
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-03-17T14:00:00.884908+00:00 .. 2026-12-01T04:49:14.635710+00:00
+- discovered_at_utc: 2026-03-17T14:00:00.884908+00:00 .. 2026-12-02T04:32:09.854455+00:00
 - top url hosts:
-  - www.directory.gov.hk: 16962
+  - www.directory.gov.hk: 16958
 - top url extensions:
-  - .jsp: 16962
+  - .jsp: 16958
 - top-level key signatures (urls.jsonl record format):
-  - count=16962 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
+  - count=16958 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
 - meta key signatures:
-  - count=16962 meta_keys=['dedup_key', 'department', 'discovered_from', 'email', 'fax', 'office_address', 'office_tel', 'post_title', 'post_title_long']
+  - count=16958 meta_keys=['dedup_key', 'department', 'discovered_from', 'email', 'fax', 'office_address', 'office_tel', 'post_title', 'post_title_long']
 - meta schema variants: 1
 - meta keys with type variation:
-  - department: {'str': 16947, 'null': 15}
-  - email: {'str': 16302, 'null': 660}
-  - fax: {'str': 14575, 'null': 2387}
-  - office_address: {'str': 16746, 'null': 216}
-  - post_title: {'str': 16869, 'null': 93}
-  - post_title_long: {'str': 16869, 'null': 93}
+  - department: {'str': 16957, 'null': 1}
+  - email: {'str': 16296, 'null': 662}
+  - fax: {'str': 14582, 'null': 2376}
+  - office_address: {'str': 16756, 'null': 202}
+  - post_title: {'str': 16865, 'null': 93}
+  - post_title_long: {'str': 16865, 'null': 93}
 - most common meta keys:
-  - dedup_key: 16962
-  - department: 16962
-  - discovered_from: 16962
-  - email: 16962
-  - fax: 16962
-  - office_address: 16962
-  - office_tel: 16962
-  - post_title: 16962
+  - dedup_key: 16958
+  - department: 16958
+  - discovered_from: 16958
+  - email: 16958
+  - fax: 16958
+  - office_address: 16958
+  - office_tel: 16958
+  - post_title: 16958
 - top scalar meta values (sample):
   - dedup_key: https://www.directory.gov.hk/details.jsp?dn=cn%3D1101000002%2Cou%3DCMAB%2Cou%... (1), https://www.directory.gov.hk/details.jsp?dn=cn%3D1101000002%2Cou%3DCMAB%2Cou%... (1), https://www.directory.gov.hk/details.jsp?dn=cn%3D1101000004%2Cou%3DCMAB%2Cou%... (1)
   - department: Housing Bureau (234), Health Bureau -> Primary Healthcare Commission (150), Innovation, Technology and Industry Bureau -> Digital Policy Office -> Data G... (111)
   - discovered_from: https://tel.directory.gov.hk/0603007231_ENG.html (161), https://tel.directory.gov.hk/0606008855_ENG.html (150), https://tel.directory.gov.hk/0147008608_ENG.html (128)
-  - email: email@csd.gov.hk (742), null (660), sbenq@sb.gov.hk (194)
-  - fax: null (2387), 2802 4549 (139), 2573 5299 (107)
-  - office_address: Buildings Department Headquarters, North Tower, West Kowloon Government Offic... (864), 9/F - 16/F, South Tower, Tseung Kwan O Government Offices, 30 Tong Yin Street... (256), 24/F, Central Government Offices, 2 Tim Mei Avenue, Tamar, Hong Kong (236)
+  - email: email@csd.gov.hk (742), null (662), sbenq@sb.gov.hk (194)
+  - fax: null (2376), 2802 4549 (140), 2573 5299 (107)
+  - office_address: Buildings Department Headquarters, North Tower, West Kowloon Government Offic... (864), 9/F - 16/F, South Tower, Tseung Kwan O Government Offices, 30 Tong Yin Street... (256), 24/F, Central Government Offices, 2 Tim Mei Avenue, Tamar, Hong Kong (237)
 
 [guidelines]
 - records: 6 | unique_urls: 6 | dup_url_hits: 0
@@ -1520,7 +1521,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.dsd.gov.hk: 6
 - top url extensions:
@@ -1546,7 +1547,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.dsd.gov.hk: 59
 - top url extensions:
@@ -1572,7 +1573,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.dsd.gov.hk: 17
 - top url extensions:
@@ -1598,7 +1599,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.dsd.gov.hk: 17
 - top url extensions:
@@ -1626,7 +1627,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.dsd.gov.hk: 104
 - top url extensions:
@@ -1654,7 +1655,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=10 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.dsd.gov.hk: 30
 - top url extensions:
@@ -1690,7 +1691,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.edb.gov.hk: 1
 - top url extensions:
@@ -1720,7 +1721,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=4 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 4
 - top url extensions:
@@ -1750,7 +1751,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=3 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 3
 - top url extensions:
@@ -1780,7 +1781,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=18 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 18
 - top url extensions:
@@ -1810,7 +1811,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=8 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 8
 - top url extensions:
@@ -1840,7 +1841,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=28 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 28
 - top url extensions:
@@ -1870,7 +1871,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=122 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 122
 - top url extensions:
@@ -1900,7 +1901,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=64 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 64
 - top url extensions:
@@ -1930,7 +1931,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=4 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 4
 - top url extensions:
@@ -1960,7 +1961,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=106 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 106
 - top url extensions:
@@ -1990,7 +1991,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=262 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 262
 - top url extensions:
@@ -2020,7 +2021,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=24 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 24
 - top url extensions:
@@ -2050,7 +2051,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=6 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 6
 - top url extensions:
@@ -2080,7 +2081,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=14 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.elegislation.gov.hk: 14
 - top url extensions:
@@ -2110,7 +2111,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.emsd.gov.hk: 40
 - top url extensions:
@@ -2136,7 +2137,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.emsd.gov.hk: 40
 - top url extensions:
@@ -2163,7 +2164,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 2
 - top url extensions:
@@ -2189,7 +2190,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 3
 - top url extensions:
@@ -2215,7 +2216,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.emsd.gov.hk: 4
 - top url extensions:
@@ -2243,7 +2244,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 96
 - top url extensions:
@@ -2269,7 +2270,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.emsd.gov.hk: 22
 - top url extensions:
@@ -2295,7 +2296,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=22 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.emsd.gov.hk: 22
 - top url extensions:
@@ -2325,7 +2326,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 9
 - top url extensions:
@@ -2353,7 +2354,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 20
 - top url extensions:
@@ -2379,7 +2380,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 14
 - top url extensions:
@@ -2405,7 +2406,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.emsd.gov.hk: 47
 - top url extensions:
@@ -2431,7 +2432,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.emsd.gov.hk: 4
 - top url extensions:
@@ -2457,7 +2458,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 30
 - top url extensions:
@@ -2483,7 +2484,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 151
 - top url extensions:
@@ -2515,7 +2516,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 9
 - top url extensions:
@@ -2541,7 +2542,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=16 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.emsd.gov.hk: 16
 - top url extensions:
@@ -2569,7 +2570,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.epd.gov.hk: 275
 - top url extensions:
@@ -2597,7 +2598,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.epd.gov.hk: 293
 - top url extensions:
@@ -2625,7 +2626,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.epd.gov.hk: 110
 - top url extensions:
@@ -2654,7 +2655,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.epd.gov.hk: 599
 - top url extensions:
@@ -2682,7 +2683,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.epd.gov.hk: 244
 - top url extensions:
@@ -2710,7 +2711,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=5 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.fehd.gov.hk: 5
 - top url extensions:
@@ -2740,7 +2741,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=5 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.hadla.gov.hk: 4
   - www.had.gov.hk: 1
@@ -2771,7 +2772,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=3348 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.herbarium.gov.hk: 3348
 - top url extensions:
@@ -2811,7 +2812,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.hkfsd.gov.hk: 20
 - top url extensions:
@@ -2837,7 +2838,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.hkfsd.gov.hk: 8
 - top url extensions:
@@ -2863,7 +2864,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.hkfsd.gov.hk: 112
   - www.wsd.gov.hk: 33
@@ -2897,7 +2898,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.hkfsd.gov.hk: 67
 - top url extensions:
@@ -2925,7 +2926,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.hkfsd.gov.hk: 25
 - top url extensions:
@@ -2951,7 +2952,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.hkfsd.gov.hk: 3
 - top url extensions:
@@ -2977,7 +2978,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.hkfsd.gov.hk: 8
 - top url extensions:
@@ -3005,7 +3006,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.hkfsd.gov.hk: 1
 - top url extensions:
@@ -3020,6 +3021,36 @@ Per-source schema and validation summary:
 - top scalar meta values (sample):
   - discovered_from: https://www.hkfsd.gov.hk/eng/fire_protection/notices/code.html (1)
 
+[hkie.apsec]
+- records: 39 | unique_urls: 39 | dup_url_hits: 0
+- issues: errors=39 warnings=0
+- required field quality (missing/null/invalid):
+  - url: missing=0 null=0 invalid=0
+  - name: missing=0 null=0 invalid=0
+  - discovered_at_utc: missing=0 null=0 invalid=0
+  - publish_date: missing=0 null=39 invalid=0
+  - source: missing=0 null=0 invalid=0
+  - meta.discovered_from: missing=39 null=0 invalid=0
+- schema variation: top-level variants=1 meta variants=1
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
+- top url hosts:
+  - www.hkie-st.org: 39
+- top url extensions:
+  - .pdf: 39
+- top-level key signatures (urls.jsonl record format):
+  - count=39 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
+- meta key signatures:
+  - count=39 meta_keys=['file_ext', 'forum_date', 'listing_url']
+- meta schema variants: 1
+- most common meta keys:
+  - file_ext: 39
+  - forum_date: 39
+  - listing_url: 39
+- top scalar meta values (sample):
+  - file_ext: pdf (39)
+  - forum_date: 2021-05-21 (1), 2021-08-13 (1), 2021-11-12 (1)
+  - listing_url: https://www.hkie-st.org/library/summary-of-items-discussed-in-apsec/ (39)
+
 [ha.resources]
 - records: 23 | unique_urls: 23 | dup_url_hits: 0
 - issues: errors=0 warnings=0
@@ -3031,7 +3062,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.housingauthority.gov.hk: 23
 - top url extensions:
@@ -3065,7 +3096,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.housingauthority.gov.hk: 1
 - top url extensions:
@@ -3099,7 +3130,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.housingauthority.gov.hk: 3
 - top url extensions:
@@ -3133,7 +3164,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.hyd.gov.hk: 266
 - top url extensions:
@@ -3159,7 +3190,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.hyd.gov.hk: 575
 - top url extensions:
@@ -3185,7 +3216,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=4
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.hyd.gov.hk: 363
 - top url extensions:
@@ -3211,7 +3242,7 @@ Per-source schema and validation summary:
   - remark: Effective from 13.1.2010 to 18.3.2010 (12), Effective from 21.2.2011 to 17.4.2011 (12), Effective from 18.4.2011 to 31.8.2011 (12)
 
 [hksar_press_releases]
-- records: 45429 | unique_urls: 45429 | dup_url_hits: 0
+- records: 45477 | unique_urls: 45477 | dup_url_hits: 0
 - issues: errors=0 warnings=0
 - required field quality (missing/null/invalid):
   - url: missing=0 null=0 invalid=0
@@ -3221,22 +3252,22 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.759748+00:00 .. 2026-12-01T02:18:19.759748+00:00
+- discovered_at_utc: 2026-12-02T02:18:47.018177+00:00 .. 2026-12-02T02:18:47.018177+00:00
 - top url hosts:
-  - www.info.gov.hk: 45429
+  - www.info.gov.hk: 45477
 - top url extensions:
-  - .htm: 45429
+  - .htm: 45477
 - top-level key signatures (urls.jsonl record format):
-  - count=45429 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
+  - count=45477 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
 - meta key signatures:
-  - count=45429 meta_keys=['discovered_from', 'locale']
+  - count=45477 meta_keys=['discovered_from', 'locale']
 - meta schema variants: 1
 - most common meta keys:
-  - discovered_from: 45429
-  - locale: 45429
+  - discovered_from: 45477
+  - locale: 45477
 - top scalar meta values (sample):
   - discovered_from: https://www.info.gov.hk/gia/general/202509/26c.htm (88), https://www.info.gov.hk/gia/general/202606/18c.htm (82), https://www.info.gov.hk/gia/general/202606/26c.htm (82)
-  - locale: tc (23672), en (21757)
+  - locale: tc (23695), en (21782)
 
 [pressure_equipment]
 - records: 17 | unique_urls: 17 | dup_url_hits: 0
@@ -3249,7 +3280,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 17
 - top url extensions:
@@ -3277,7 +3308,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 89
 - top url extensions:
@@ -3306,7 +3337,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 24
 - top url extensions:
@@ -3334,7 +3365,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 40
 - top url extensions:
@@ -3362,7 +3393,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 34
 - top url extensions:
@@ -3390,7 +3421,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 31
 - top url extensions:
@@ -3418,7 +3449,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 70
 - top url extensions:
@@ -3446,7 +3477,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 44
 - top url extensions:
@@ -3477,7 +3508,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 4
 - top url extensions:
@@ -3505,7 +3536,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.labour.gov.hk: 18
 - top url extensions:
@@ -3533,7 +3564,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.landsd.gov.hk: 11
 - top url extensions:
@@ -3561,7 +3592,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.landsd.gov.hk: 312
 - top url extensions:
@@ -3595,7 +3626,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.landsd.gov.hk: 95
 - top url extensions:
@@ -3623,7 +3654,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.landsd.gov.hk: 9
   - www.pland.gov.hk: 9
@@ -3650,7 +3681,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.landsd.gov.hk: 47
 - top url extensions:
@@ -3680,7 +3711,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.landsd.gov.hk: 5
 - top url extensions:
@@ -3708,7 +3739,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.pland.gov.hk: 117
 - top url extensions:
@@ -3734,7 +3765,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.pland.gov.hk: 26
 - top url extensions:
@@ -3760,7 +3791,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.pland.gov.hk: 12
 - top url extensions:
@@ -3788,7 +3819,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.pland.gov.hk: 11
 - top url extensions:
@@ -3816,7 +3847,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.police.gov.hk: 1
 - top url extensions:
@@ -3846,7 +3877,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=4 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.swd.gov.hk: 4
 - top url extensions:
@@ -3876,7 +3907,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.td.gov.hk: 11
 - top url extensions:
@@ -3902,7 +3933,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.td.gov.hk: 45
 - top url extensions:
@@ -3928,7 +3959,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.td.gov.hk: 7
 - top url extensions:
@@ -3954,7 +3985,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.td.gov.hk: 12
 - top url extensions:
@@ -3980,7 +4011,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.td.gov.hk: 22
 - top url extensions:
@@ -4006,7 +4037,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.td.gov.hk: 4
 - top url extensions:
@@ -4032,7 +4063,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.td.gov.hk: 10
   - www.tlb.gov.hk: 2
@@ -4049,7 +4080,7 @@ Per-source schema and validation summary:
   - discovered_from: https://www.td.gov.hk/en/publications_and_press_releases/publications/free_pu... (12)
 
 [annual_digest]
-- records: 206 | unique_urls: 206 | dup_url_hits: 0
+- records: 420 | unique_urls: 420 | dup_url_hits: 0
 - issues: errors=0 warnings=0
 - required field quality (missing/null/invalid):
   - url: missing=0 null=0 invalid=0
@@ -4059,24 +4090,24 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
-  - www.td.gov.hk: 206
+  - www.td.gov.hk: 420
 - top url extensions:
-  - .html: 206
+  - .html: 420
 - top-level key signatures (urls.jsonl record format):
-  - count=206 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
+  - count=420 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
 - meta key signatures:
-  - count=206 meta_keys=['discovered_from', 'locale', 'section']
+  - count=420 meta_keys=['discovered_from', 'locale', 'section']
 - meta schema variants: 1
 - most common meta keys:
-  - discovered_from: 206
-  - locale: 206
-  - section: 206
+  - discovered_from: 420
+  - locale: 420
+  - section: 420
 - top scalar meta values (sample):
-  - discovered_from: https://www.td.gov.hk/mini_site/atd/2025/en/section3.html (26), https://www.td.gov.hk/mini_site/atd/2025/en/section4.html (26), https://www.td.gov.hk/mini_site/atd/2025/tc/section3.html (26)
-  - locale: en (103), tc (103)
-  - section: Registration and Licensing of Vehicles and Drivers (27), Road Tunnels and Control Areas (27), 車輛和駕駛人士的登記和發牌 (27)
+  - discovered_from: https://www.td.gov.hk/mini_site/atd/2026/en/section1.html (98), https://www.td.gov.hk/mini_site/atd/2026/tc/section1.html (98), https://www.td.gov.hk/mini_site/atd/2025/en/section3.html (26)
+  - locale: en (210), tc (210)
+  - section: Road Tunnels and Control Areas (58), 行車隧道及管制區 (58), Registration and Licensing of Vehicles and Drivers (54)
 
 [planning_guidelines]
 - records: 31 | unique_urls: 31 | dup_url_hits: 0
@@ -4089,7 +4120,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T02:18:19.752664+00:00 .. 2026-12-01T02:18:19.752664+00:00
+- discovered_at_utc: 2026-12-02T02:18:43.460212+00:00 .. 2026-12-02T02:18:43.460212+00:00
 - top url hosts:
   - www.tpb.gov.hk: 31
 - top url extensions:
@@ -4115,7 +4146,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 11
 - top url extensions:
@@ -4142,7 +4173,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 4
 - top url extensions:
@@ -4169,7 +4200,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 8
 - top url extensions:
@@ -4195,7 +4226,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 16
 - top url extensions:
@@ -4222,7 +4253,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 1
 - top url extensions:
@@ -4248,7 +4279,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 10
 - top url extensions:
@@ -4277,7 +4308,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 1
 - top url extensions:
@@ -4303,7 +4334,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 17
 - top url extensions:
@@ -4330,7 +4361,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 4
 - top url extensions:
@@ -4357,7 +4388,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 11
 - top url extensions:
@@ -4374,31 +4405,31 @@ Per-source schema and validation summary:
   - discovered_from: https://www.wsd.gov.hk/en/water-safety/water-safety-in-buildings/index.html (11)
 
 [water_safety_plan_subsidy_scheme]
-- records: 16 | unique_urls: 16 | dup_url_hits: 0
+- records: 18 | unique_urls: 18 | dup_url_hits: 0
 - issues: errors=0 warnings=0
 - required field quality (missing/null/invalid):
   - url: missing=0 null=0 invalid=0
   - name: missing=0 null=0 invalid=0
   - discovered_at_utc: missing=0 null=0 invalid=0
-  - publish_date: missing=0 null=16 invalid=0
+  - publish_date: missing=0 null=18 invalid=0
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
-  - www.wsd.gov.hk: 16
+  - www.wsd.gov.hk: 18
 - top url extensions:
-  - .pdf: 15
+  - .pdf: 17
   - .html: 1
 - top-level key signatures (urls.jsonl record format):
-  - count=16 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
+  - count=18 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
 - meta key signatures:
-  - count=16 meta_keys=['discovered_from']
+  - count=18 meta_keys=['discovered_from']
 - meta schema variants: 1
 - most common meta keys:
-  - discovered_from: 16
+  - discovered_from: 18
 - top scalar meta values (sample):
-  - discovered_from: https://www.wsd.gov.hk/en/water-safety/wspss/index.html (16)
+  - discovered_from: https://www.wsd.gov.hk/en/water-safety/wspss/index.html (18)
 
 [circular_letters_superseded]
 - records: 156 | unique_urls: 156 | dup_url_hits: 0
@@ -4411,7 +4442,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 156
 - top url extensions:
@@ -4439,7 +4470,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 31
 - top url extensions:
@@ -4465,7 +4496,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 8
 - top url extensions:
@@ -4491,7 +4522,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 7
 - top url extensions:
@@ -4517,7 +4548,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 17
 - top url extensions:
@@ -4543,7 +4574,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-04-06T14:11:14.828328+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 129
 - top url extensions:
@@ -4573,7 +4604,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=0 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-01T00:00:00+00:00 .. 2026-12-01T00:00:00+00:00
+- discovered_at_utc: 2026-12-02T00:00:00+00:00 .. 2026-12-02T00:00:00+00:00
 - top url hosts:
   - www.wsd.gov.hk: 1
 - top url extensions:
@@ -4589,12 +4620,12 @@ Per-source schema and validation summary:
   - discovered_from: https://www.wsd.gov.hk/en/plumbing-engineering/good-practice-guide-on-plumbin... (1)
 
 General stats:
-- record JSON size (bytes): min=204 p50=404.0 mean=523.1 p95=980.0 max=1390
+- record JSON size (bytes): min=204 p50=404 mean=522.7 p95=980.0 max=1390
 
 Unusual records / issues:
-- error:missing_required_field: 4445
+- error:missing_required_field: 4484
 - warning:meta_value_outlier: 1811
-- warning:meta_type_outlier: 4
+- warning:meta_type_outlier: 5
 
 Examples (first 50):
 - line 15 [warning] epd.publications_guidance_documents meta.programme_area meta_value_outlier -> rare value in source: 其他
