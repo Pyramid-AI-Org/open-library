@@ -1,8 +1,8 @@
 {
   "input": "data-worktree/data/latest/urls.jsonl",
   "totals": {
-    "lines_total": 85270,
-    "records_total": 85270,
+    "lines_total": 85272,
+    "records_total": 85272,
     "records_by_source": {
       "emsd.lifts_and_escalators_publications": 63,
       "epd.publications_other_reports": 3,
@@ -93,6 +93,7 @@
       "epd.water": 244,
       "fehd.licensing_guides": 5,
       "had.licensing_guides": 5,
+      "ha.bo_reference_list": 2,
       "herbarium": 3348,
       "circular_letters_obsolete": 20,
       "checklist": 8,
@@ -11284,6 +11285,155 @@
         "count": 5
       }
     },
+    "ha.bo_reference_list": {
+      "records": 2,
+      "unique_urls": 2,
+      "duplicate_url_hits": 0,
+      "issue_counts": {
+        "errors": 0,
+        "warnings": 0,
+        "by_kind": {}
+      },
+      "required_field_null_missing_invalid": {
+        "url": {
+          "missing": 0,
+          "null": 0,
+          "invalid": 0
+        },
+        "name": {
+          "missing": 0,
+          "null": 0,
+          "invalid": 0
+        },
+        "discovered_at_utc": {
+          "missing": 0,
+          "null": 0,
+          "invalid": 0
+        },
+        "publish_date": {
+          "missing": 0,
+          "null": 2,
+          "invalid": 0
+        },
+        "source": {
+          "missing": 0,
+          "null": 0,
+          "invalid": 0
+        },
+        "meta.discovered_from": {
+          "missing": 0,
+          "null": 0,
+          "invalid": 0
+        }
+      },
+      "top_level_schema_signatures": [
+        {
+          "keys": [
+            "discovered_at_utc",
+            "meta",
+            "name",
+            "publish_date",
+            "source",
+            "source_id",
+            "url"
+          ],
+          "count": 2
+        }
+      ],
+      "meta_schema_signatures": [
+        {
+          "meta_keys": [
+            "crawl_depth",
+            "discovered_from",
+            "discovered_from_title",
+            "file_ext",
+            "record_kind"
+          ],
+          "count": 2
+        }
+      ],
+      "meta_schema_variants": 1,
+      "meta_type_variation": {},
+      "meta_top_scalar_values": {
+        "crawl_depth": [
+          {
+            "value": "0",
+            "count": 2
+          }
+        ],
+        "discovered_from": [
+          {
+            "value": "https://www.hb.gov.hk/phbcs/eng/index.html",
+            "count": 1
+          },
+          {
+            "value": "https://www.hb.gov.hk/phbcs/tc/index.html",
+            "count": 1
+          }
+        ],
+        "discovered_from_title": [
+          {
+            "value": "Home",
+            "count": 1
+          },
+          {
+            "value": "首頁",
+            "count": 1
+          }
+        ],
+        "file_ext": [
+          {
+            "value": "pdf",
+            "count": 2
+          }
+        ],
+        "record_kind": [
+          {
+            "value": "document",
+            "count": 2
+          }
+        ]
+      },
+      "top_meta_keys": [
+        [
+          "crawl_depth",
+          2
+        ],
+        [
+          "discovered_from",
+          2
+        ],
+        [
+          "discovered_from_title",
+          2
+        ],
+        [
+          "file_ext",
+          2
+        ],
+        [
+          "record_kind",
+          2
+        ]
+      ],
+      "top_hosts": [
+        [
+          "www.hb.gov.hk",
+          2
+        ]
+      ],
+      "top_extensions": [
+        [
+          ".pdf",
+          2
+        ]
+      ],
+      "discovered_at_range": {
+        "min": "2026-12-15T10:23:37.422003+00:00",
+        "max": "2026-12-15T10:23:37.422003+00:00",
+        "count": 2
+      }
+    },
     "herbarium": {
       "records": 3348,
       "unique_urls": 3348,
@@ -19481,7 +19631,7 @@
     "record_size_bytes": {
       "min": 204,
       "max": 1390,
-      "mean": 523.0801336929752,
+      "mean": 523.0784665540857,
       "p50": 404.0,
       "p95": 980.0
     },

@@ -1,5 +1,5 @@
 Input: data-worktree/data/latest/urls.jsonl
-Total records: 85270 (parse_errors=0)
+Total records: 85272 (parse_errors=0)
 
 Records by source:
 - annual_digest: 420 (0.5%)
@@ -92,6 +92,7 @@ Records by source:
 - good_practice_guide: 1 (0.0%)
 - guidelines: 6 (0.0%)
 - guidelines_reports_drawings_specifications: 8 (0.0%)
+- ha.bo_reference_list: 2 (0.0%)
 - ha.building_information_modelling: 3 (0.0%)
 - ha.general_specification_for_building_works: 1 (0.0%)
 - ha.resources: 23 (0.0%)
@@ -2729,6 +2730,40 @@ Per-source schema and validation summary:
   - file_ext: pdf (5)
   - record_kind: document (5)
   - ticket: PAI-1457 (5)
+
+[ha.bo_reference_list]
+- records: 2 | unique_urls: 2 | dup_url_hits: 0
+- issues: errors=0 warnings=0
+- required field quality (missing/null/invalid):
+  - url: missing=0 null=0 invalid=0
+  - name: missing=0 null=0 invalid=0
+  - discovered_at_utc: missing=0 null=0 invalid=0
+  - publish_date: missing=0 null=2 invalid=0
+  - source: missing=0 null=0 invalid=0
+  - meta.discovered_from: missing=0 null=0 invalid=0
+- schema variation: top-level variants=1 meta variants=1
+- discovered_at_utc: 2026-12-15T10:23:37.422003+00:00 .. 2026-12-15T10:23:37.422003+00:00
+- top url hosts:
+  - www.hb.gov.hk: 2
+- top url extensions:
+  - .pdf: 2
+- top-level key signatures (urls.jsonl record format):
+  - count=2 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
+- meta key signatures:
+  - count=2 meta_keys=['crawl_depth', 'discovered_from', 'discovered_from_title', 'file_ext', 'record_kind']
+- meta schema variants: 1
+- most common meta keys:
+  - crawl_depth: 2
+  - discovered_from: 2
+  - discovered_from_title: 2
+  - file_ext: 2
+  - record_kind: 2
+- top scalar meta values (sample):
+  - crawl_depth: 0 (2)
+  - discovered_from: https://www.hb.gov.hk/phbcs/eng/index.html (1), https://www.hb.gov.hk/phbcs/tc/index.html (1)
+  - discovered_from_title: Home (1), 首頁 (1)
+  - file_ext: pdf (2)
+  - record_kind: document (2)
 
 [herbarium]
 - records: 3348 | unique_urls: 3348 | dup_url_hits: 0
