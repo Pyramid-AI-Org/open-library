@@ -1,4 +1,4 @@
-"""PAI-1453: real HA settings, captured publisher pages and runner contracts."""
+"""Real HA settings, captured publisher pages and runner contracts."""
 
 from copy import deepcopy
 import hashlib

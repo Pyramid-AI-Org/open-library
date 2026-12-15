@@ -401,7 +401,7 @@ def _drop_sweep_duplicates(
 
     The sweeps re-read each department's index pages to catch documents its own
     crawlers miss, so 2,492 of their URLs were also listed by the dedicated
-    crawler (PAI-1384: DMUA 2026 under both `codes_design_manuals_and_guidelines`
+    crawler (DMUA 2026 under both `codes_design_manuals_and_guidelines`
     and `bd_document_sweep`). Ingestion stored such files twice. The dedicated
     record is kept: it is the source the search taxonomy is written against.
 

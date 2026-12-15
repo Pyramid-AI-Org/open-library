@@ -1,8 +1,8 @@
 spec_version: 1
 status: approved
 approved_on: '2026-10-23'
-approval: User approved the reviewed plan and Option B in the Codex chat; proceed
-  through merge-ready PRs, without merge or paid activation.
+approval: Scope option B (bounded Resources pages and their documents) reviewed and
+  approved by a maintainer.
 jurisdiction: HK
 source_id: ha
 label: Housing Authority
@@ -123,6 +123,6 @@ crawlers:
     max_depth: 0
     min_records: 2
 inventory_note: Executable hub walk additionally found PSP Handbook and TPI, two direct
-  hub links missed by the earlier section-only inventory; both satisfy approved Option
-  B. PAI-1917 adds the Housing Bureau PHBCS BO Reference List PDFs (EN & TC) via
+  hub links missed by the earlier section-only inventory; both satisfy approved option
+  B. The source also adds the Housing Bureau PHBCS BO Reference List PDFs (EN & TC) via
   ha.bo_reference_list.

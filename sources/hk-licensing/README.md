@@ -1,36 +1,30 @@
-<!-- focus: PAI-1457 reviewed licensing PDF inventory and ingestion verification -->
-<!-- use-when: publishing or validating the Hysan licensing addition -->
+<!-- focus: reviewed Hong Kong licensing guide PDF inventory -->
+<!-- use-when: maintaining or extending the licensing_guides sections -->
 
-# Hysan licensing PDFs (PAI-1457)
+# Hong Kong licensing guide PDFs
 
-The exact 16-document inventory lives under the five `licensing_guides` sections
-of `config/settings.yaml`. These direct PDFs enter the normal crawler feed and
-are downloaded, parsed and periodically checked by the existing file pipeline.
-The crawler intentionally does not download 1,527 PDF pages on each catalog run.
+A reviewed list of 16 official licensing and code-of-practice guides from five
+Hong Kong departments (FEHD, SWD, HAD, EDB and the Police). The list lives under
+the five `licensing_guides` sections of `config/settings.yaml` and is emitted by
+the shared `document_list` crawler, so each PDF keeps its reviewed title.
+
+The crawler only registers URLs in `urls.jsonl`. It does not download the 1,527
+PDF pages on each catalog run.
 
 All 16 URLs returned valid PDFs on 2026-10-12. The EDB PDF is the extension guide,
 not a new-school guide. The drug-treatment PDF filename contains `20221101`, but
 its cover says December 2001; do not infer an edition from the filename.
 Publication dates remain null: a month/year on the cover is not an exact day.
 
-## Publication order
+## Changing the list
 
-1. Deploy pyramid-os department/source/domain mappings and pyramid-chat
-   ingestion allowlist/parser routing/tool schemas from the paired PAI-1457 PRs.
-2. Merge this catalog addition, then dispatch `crawl.yml` per new department
-   (`fehd`, `swd`, `had`, `edb`, `police`). Scoped runs preserve other sources.
-3. Verify the exact inventory is present in `data/latest/urls.jsonl`.
-4. The publish hook starts the full daily orchestrator after 10 minutes. For
-   immediate verification, run production `open-library-daily` with
-   `{ "dryRun": true, "onlySourceIds": ["fehd","swd","had","edb","police"] }`.
-   Check skips/failures/caps and storage binding, then run the same payload with
-   `dryRun: false`. The manual task is not production-guarded; select production.
-5. For every PDF, verify indexed chunks and embeddings, search by title and
-   department, list under `publications`, ask a content question and open its
-   citation. Preserve null dates and current/canonical defaults. Retry failures
-   through the existing processor; never force-refresh successes or remove data.
-
-No schema changes, new infrastructure or PAI-1433 ingestion migration are needed.
+1. Edit the relevant `licensing_guides` section in `config/settings.yaml`. Every
+   entry needs an `https` PDF URL on one of the section's `document_hosts` and a
+   title. Leave `publish_date` null unless the exact day is published.
+2. Run `python -m pytest tests/test_licensing_inventory.py -q`.
+3. Run `python main.py --crawler <source> --out ./local-data` and check the new
+   URLs in `local-data/latest/urls.jsonl`.
+4. Add the document, its page count and SHA-256 to the table below.
 
 ## Download verification
 

@@ -1,4 +1,4 @@
-"""PAI-1917: Housing Bureau PHBCS BO Reference List (EN & TC) crawler contract."""
+"""Housing Bureau PHBCS BO Reference List (EN & TC) crawler contract."""
 
 from __future__ import annotations
 

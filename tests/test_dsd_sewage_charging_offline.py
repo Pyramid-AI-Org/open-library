@@ -1,4 +1,4 @@
-"""DSD Sewage Services Charging Scheme (PAI-1037).
+"""DSD Sewage Services Charging Scheme.
 
 Runs the real crawler through the real config/settings.yaml with the HTTP layer
 stubbed, so a settings key that never reaches the code fails here rather than

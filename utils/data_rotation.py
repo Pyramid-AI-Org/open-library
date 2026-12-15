@@ -116,8 +116,8 @@ def _base_meta_file(data_root: Path, yyyy: str, mm: str) -> Path:
 # Fields that change on every crawl without the record changing. Every record
 # is re-stamped with the run's `discovered_at_utc`, so comparing whole records
 # made each day's delta a near-full copy (~45 MB/day; 84,776 of 84,969 "changed"
-# records differed only here) and left September's refreshed base empty
-# (PAI-1384). Deltas and the mid-month base now compare records without them.
+# records differed only here) and left September's refreshed base empty.
+# Deltas and the mid-month base now compare records without them.
 # A record kept from the base therefore shows the base's discovered_at_utc —
 # when it was first seen that month — while every other field is current.
 _VOLATILE_FIELDS = frozenset({"discovered_at_utc"})
