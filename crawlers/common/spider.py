@@ -198,6 +198,17 @@ class SectionSpiderCrawler:
             content_type = (resp.headers.get("Content-Type") or "").lower()
             if content_type and "html" not in content_type:
                 return None  # an asset served from a page-shaped URL
+            raw = getattr(resp, "content", None)
+            if (
+                isinstance(raw, (bytes, bytearray))
+                and "charset=" not in content_type
+                and (getattr(resp, "encoding", "") or "").lower()
+                in {"", "iso-8859-1", "latin-1"}
+            ):
+                try:
+                    return raw.decode("utf-8")
+                except UnicodeDecodeError:
+                    pass
             return resp.text or ""
         except Exception as exc:
             if ctx.debug:

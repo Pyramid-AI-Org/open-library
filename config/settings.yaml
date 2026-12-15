@@ -4221,3 +4221,31 @@ crawlers:
         - /en/common/pdf/about-us/publications-and-statistics/asbestos-containing-materials-in-public-housing-estates/
         max_depth: 3
         min_records: 17
+      # PAI-1917: Housing Bureau PHBCS BO Reference List PDFs (EN & TC), linked from
+      # the HA Resources pages via external hb.gov.hk popups and hosted on PHBCS index pages.
+      bo_reference_list:
+        start_urls:
+        - https://www.hb.gov.hk/phbcs/eng/index.html
+        - https://www.hb.gov.hk/phbcs/tc/index.html
+        allowed_hosts:
+        - www.hb.gov.hk
+        allowed_path_prefixes:
+        - /phbcs/eng/
+        - /phbcs/tc/
+        document_hosts:
+        - www.hb.gov.hk
+        document_path_prefixes:
+        - /phbcs/eng/
+        - /phbcs/tc/
+        document_extensions:
+        - pdf
+        popup_wrapper: ''
+        document_name_template: Housing Bureau (PHBCS) — {page_title} — {title}
+        document_names:
+          https://www.hb.gov.hk/phbcs/eng/list_ph.pdf: Housing Bureau (PHBCS) — Reference List of Housing Estates / Courts / Facilities on the Applicability of the Buildings Ordinance
+          https://www.hb.gov.hk/phbcs/tc/list_ph.pdf: 房屋局（公營房屋樓宇管制組）— 《建築物條例》是否適用的屋邨／屋苑／設施對照清單
+        exclude_document_urls: []
+        max_depth: 0
+        max_pages: 5
+        max_total_records: 20
+        min_records: 2

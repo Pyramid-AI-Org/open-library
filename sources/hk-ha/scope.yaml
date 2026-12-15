@@ -13,9 +13,10 @@ scope: Bounded English Resources pages; PDF/DOC/DOCX on approved HA asset paths.
 expected:
   section_pages: 23
   hub_pages: 1
-  documents: 27
+  phbcs_index_pages: 2
+  documents: 29
   already_ingested: 4
-  new_candidates: 23
+  new_candidates: 25
 excluded_documents:
 - https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/specification-library/SL2022_042023_19062023_Batch01_OGCIO_V1.pdf
 - https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/specification-library/SL2022_042024_Batch02_OGCIO%20(rev%201).pdf
@@ -62,8 +63,10 @@ initial_documents:
 - https://www.housingauthority.gov.hk/en/common/pdf/business-partnerships/resources/construction-product-certification/PhotoGallery.pdf
 - https://www.housingauthority.gov.hk/en/common/pdf/business-partnerships/resources/construction-product-certification/Using%20Production%20Certification%20in%20Construction%20Works_v1.pdf
 - https://www.housingauthority.gov.hk/en/common/pdf/business-partnerships/resources/performance-assessment/building-services-pass/BSPASS_Chart1_Eng-C.pdf
+- https://www.hb.gov.hk/phbcs/eng/list_ph.pdf
+- https://www.hb.gov.hk/phbcs/tc/list_ph.pdf
 out_of_scope:
-- Chinese mirrors, external publishers, HTML ingestion, media/CAD/model/ZIP assets
+- Chinese HA Resources mirrors (except the Housing Bureau PHBCS BO Reference List TC PDF), other external publishers, HTML ingestion, media/CAD/model/ZIP assets
 - Previous BIM versions 2-4; Specification Library 2022 by initial-scope policy (not
   a universal retirement claim)
 - Automatic retirement of removed/superseded indexed editions; department/category
@@ -103,6 +106,23 @@ crawlers:
     - /en/common/pdf/about-us/publications-and-statistics/asbestos-containing-materials-in-public-housing-estates/
     max_depth: 3
     min_records: 17
+  bo_reference_list:
+    start_urls:
+    - https://www.hb.gov.hk/phbcs/eng/index.html
+    - https://www.hb.gov.hk/phbcs/tc/index.html
+    allowed_hosts:
+    - www.hb.gov.hk
+    allowed_path_prefixes:
+    - /phbcs/eng/
+    - /phbcs/tc/
+    document_hosts:
+    - www.hb.gov.hk
+    document_path_prefixes:
+    - /phbcs/eng/
+    - /phbcs/tc/
+    max_depth: 0
+    min_records: 2
 inventory_note: Executable hub walk additionally found PSP Handbook and TPI, two direct
   hub links missed by the earlier section-only inventory; both satisfy approved Option
-  B.
+  B. PAI-1917 adds the Housing Bureau PHBCS BO Reference List PDFs (EN & TC) via
+  ha.bo_reference_list.

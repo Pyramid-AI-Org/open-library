@@ -62,10 +62,10 @@ def run(settings=None, section=None):
 
 def test_complete_publisher_inventory_and_stable_existing_identity(pages):
     records = run()
-    assert len(records) == 27
+    assert len(records) == 29
     assert {r["url"] for r in records} == set(EXPECTED["included"])
     assert not set(EXPECTED["excluded"]) & {r["url"] for r in records}
-    assert len({r["url"] for r in records}) == 27
+    assert len({r["url"] for r in records}) == 29
     for r in records:
         assert r["source_id"] == "ha"
         assert r["meta"]["record_kind"] == "document"
@@ -73,19 +73,23 @@ def test_complete_publisher_inventory_and_stable_existing_identity(pages):
         assert r["name"]
         if r["url"] in EXPECTED["existing_names"]:
             assert r["name"] == EXPECTED["existing_names"][r["url"]]
+        elif r["url"] in EXPECTED["bo_reference_list_names"]:
+            assert r["name"] == EXPECTED["bo_reference_list_names"][r["url"]]
         else:
             assert r["name"].startswith("Housing Authority — ")
         if "/building-information-modelling/" in r["url"]:
             assert r["source"] == "ha.building_information_modelling"
         elif "/general-specification-for-building-works/" in r["url"]:
             assert r["source"] == "ha.general_specification_for_building_works"
+        elif "/phbcs/" in r["url"]:
+            assert r["source"] == "ha.bo_reference_list"
         else:
             assert r["source"] == "ha.resources"
     assert records == run()
 
 
 def test_captured_fixture_integrity():
-    assert len(MANIFEST) == 24
+    assert len(MANIFEST) == 26
     for row in MANIFEST:
         assert (
             hashlib.sha256((FIXTURES / row["file"]).read_bytes()).hexdigest()
