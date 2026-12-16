@@ -1,0 +1,37 @@
+name: Report an outdated or superseded document
+description: A listed document has been replaced by a newer edition, withdrawn, moved or no longer opens. No technical knowledge needed.
+title: "Outdated: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. You can find the document's link in the [catalogue](https://open-library.pyramid-ai.com/).
+  - type: input
+    id: listed
+    attributes:
+      label: Link or title of the document as listed
+      placeholder: https://www.example.gov.hk/doc/old-edition.pdf
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      options:
+        - A newer edition replaces it
+        - It has been withdrawn or repealed
+        - The link is broken or moved
+        - The title, date or department is wrong
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: Link to the newer edition or new location (if any)
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else? (optional)
+      description: For example the date it changed, or where the replacement was announced.
