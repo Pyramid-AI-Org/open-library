@@ -40,5 +40,20 @@ jobs:
       - name: Hygiene check (blocked terms, credentials, config shape)
         run: python scripts/check_hygiene.py
 
+      # Titles, descriptions, branch names and commit messages are public too.
+      # Values arrive as environment variables, never inside the script, so a
+      # crafted PR title cannot inject shell commands.
+      - name: Hygiene check (PR title, description, branch and commit messages)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_HEAD_REF: ${{ github.head_ref }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags --quiet --unshallow origin "$PR_BASE_SHA" "$PR_HEAD_SHA"
+          python scripts/check_hygiene.py --pr
+
       - name: Offline tests (Hong Kong and Singapore)
         run: python -m pytest tests -q

@@ -6,6 +6,7 @@ contains anything the check itself would flag.
 
 from __future__ import annotations
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -29,6 +30,13 @@ def problems(text: str) -> list[str]:
         "see zorblax-notes.md",  # part of a hyphenated name
         "Requested by Quux  Corp last week",  # two-word phrase
         "# ZZQ-1234: add the new source",  # ID family
+        "branch zzq-1234-add-new-source",  # ID inside a longer name
+        "ZZQ_1234 and more",  # underscore
+        "see ZZQ 1234",  # space
+        "see zzq1234",  # no separator
+        "see zzq-1234/1235",  # slash
+        "the zorblax-quux-corp-team",  # phrase inside a hyphenated run
+        "via quux-corp",  # phrase written with a hyphen
     ],
 )
 def test_blocklisted_terms_are_found(text):
@@ -42,6 +50,8 @@ def test_blocklisted_terms_are_found(text):
         "quux and corp are fine apart",
         "ZZQ-ABC is not an ID; ABC-1234 is another family",
         "Cap 123I Buildings (Ventilating Systems) Regulations",
+        "zzqx-1234 and xzzq 1234 are other families",
+        "zzq is fine without a number; so is zzq-abc",
     ],
 )
 def test_similar_text_is_not_flagged(text):
@@ -100,3 +110,39 @@ def test_a_source_without_pages_is_rejected(tmp_path):
     assert hygiene.check_config(tmp_path) == [
         "config/settings.yaml: crawlers.abc needs a non-empty 'pages' mapping"
     ]
+
+
+def test_pr_title_description_and_branch_are_checked():
+    env = {
+        "PR_TITLE": "Add zorblax source",
+        "PR_BODY": "Clean text\nrefs ZZQ-77",
+        "PR_HEAD_REF": "zzq-77-new-source",
+    }
+    assert hygiene.check_pr(env, BLOCKED) == [
+        "PR title, line 1: blocklisted term",
+        "PR description, line 2: blocklisted term",
+        "branch name, line 1: blocklisted term",
+    ]
+    assert hygiene.check_pr({"PR_TITLE": "Add a new source"}, BLOCKED) == []
+
+
+def test_commit_messages_in_the_pr_range_are_checked(tmp_path):
+    def git(*args):
+        return subprocess.run(
+            ["git", *args], cwd=tmp_path, check=True, capture_output=True, text=True
+        ).stdout.strip()
+
+    git("init", "-q")
+    git("config", "user.email", "t@example.com")
+    git("config", "user.name", "t")
+    git("commit", "-q", "--allow-empty", "-m", "zzq-1 before the PR, not checked")
+    base = git("rev-parse", "HEAD")
+    git("commit", "-q", "--allow-empty", "-m", "Clean subject\n\nBody mentions Quux Corp")
+    git("commit", "-q", "--allow-empty", "-m", "Another clean commit")
+    head = git("rev-parse", "HEAD")
+
+    errors = hygiene.check_pr({"PR_BASE_SHA": base, "PR_HEAD_SHA": head}, BLOCKED, tmp_path)
+    assert len(errors) == 1
+    assert errors[0].startswith("commit ") and errors[0].endswith(
+        " message, line 3: blocklisted term"
+    )

@@ -9,14 +9,21 @@ Fails when a tracked file contains:
 * a ``config/settings*.yaml`` or ``sources/*/scope.yaml`` file that does not
   parse or lacks the keys the crawlers rely on.
 
+With ``--pr`` it checks the pull request's title, description, branch name
+and commit messages instead, which are just as public as the files. CI passes
+them in environment variables.
+
 Usage::
 
     python scripts/check_hygiene.py              # check the repository
+    python scripts/check_hygiene.py --pr         # check PR_TITLE, PR_BODY, PR_HEAD_REF
+                                                 # and commits PR_BASE_SHA..PR_HEAD_SHA
     python scripts/check_hygiene.py --hash TERM  # print the blocklist line for TERM
 
 To block a word or phrase, add the line ``--hash`` prints. To block an
 identifier family such as ``ABC-123``, hash the prefix followed by ``-#``
-(``--hash "abc-#"``). Matching ignores case.
+(``--hash "abc-#"``); that also catches ``ABC_123``, ``ABC 123`` and
+``ABC123``. Matching ignores case.
 """
 
 from __future__ import annotations
@@ -39,7 +46,8 @@ SKIP_PREFIXES = ("docs/vendor/",)
 
 # Words, including hyphenated compounds such as "some-name" and "abc-123".
 _WORD = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-_ID = re.compile(r"^([a-z]+)-\d+$")
+# An ID written without a separator, such as "abc123".
+_JOINED_ID = re.compile(r"^([a-z]+)\d+$")
 
 SECRET_PATTERNS: dict[str, re.Pattern[str]] = {
     "private key": re.compile(r"-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}"),
@@ -71,18 +79,40 @@ def load_blocklist(path: Path = BLOCKLIST) -> set[str]:
     return hashes
 
 
+def _id_family(prefix: str, number: str):
+    """``abc-#`` when ``prefix`` is letters and ``number`` is digits."""
+    if prefix.isalpha() and number.isdigit():
+        yield f"{prefix}-#"
+
+
 def _candidates(line: str):
-    """Every word, hyphen part, two-word phrase and ID family on a line."""
+    """Every word, hyphenated run, two-word phrase and ID family on a line.
+
+    Underscores, dots, slashes and spaces all split words, so ``abc_123``,
+    ``abc 123`` and ``abc-123`` reach the same ``abc-#`` family.
+    """
     words = _WORD.findall(line.lower())
     for i, word in enumerate(words):
         yield word
-        if "-" in word:
-            yield from word.split("-")
-            m = _ID.match(word)
+        parts = word.split("-")
+        # Every run of hyphen parts, so "x-y" is found inside "a-x-y-b", and
+        # also with a space, so "x-y" matches a blocked "x y".
+        for start in range(len(parts)):
+            for end in range(start + 1, len(parts) + 1):
+                if end - start < len(parts):
+                    yield "-".join(parts[start:end])
+                if end - start > 1:
+                    yield " ".join(parts[start:end])
+        for j, part in enumerate(parts):
+            m = _JOINED_ID.match(part)
             if m:
                 yield f"{m.group(1)}-#"
+            if j + 1 < len(parts):
+                yield from _id_family(part, parts[j + 1])
         if i + 1 < len(words):
-            yield f"{word} {words[i + 1]}"
+            following = words[i + 1]
+            yield f"{word} {following}"
+            yield from _id_family(parts[-1], following.split("-")[0])
 
 
 def scan_text(text: str, blocked: set[str]) -> list[tuple[int, str]]:
@@ -115,6 +145,34 @@ def check_content(root: Path, files: list[str], blocked: set[str]) -> list[str]:
             continue  # binary or removed in the working tree
         for number, reason in scan_text(text, blocked):
             errors.append(f"{rel}:{number}: {reason}")
+    return errors
+
+
+def pr_texts(env: dict[str, str], root: Path = ROOT) -> list[tuple[str, str]]:
+    """(label, text) for the PR title, description, branch and commit messages."""
+    texts = [
+        ("PR title", env.get("PR_TITLE", "")),
+        ("PR description", env.get("PR_BODY", "")),
+        ("branch name", env.get("PR_HEAD_REF", "")),
+    ]
+    base, head = env.get("PR_BASE_SHA"), env.get("PR_HEAD_SHA")
+    if base and head:
+        log = subprocess.run(
+            ["git", "log", "--format=%h%x00%B%x1e", f"{base}..{head}"],
+            cwd=root, check=True, capture_output=True, text=True,
+        ).stdout
+        for entry in log.split("\x1e"):
+            sha, _, message = entry.strip().partition("\x00")
+            if sha:
+                texts.append((f"commit {sha} message", message))
+    return texts
+
+
+def check_pr(env: dict[str, str], blocked: set[str], root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    for label, text in pr_texts(env, root):
+        for number, reason in scan_text(text, blocked):
+            errors.append(f"{label}, line {number}: {reason}")
     return errors
 
 
@@ -174,6 +232,9 @@ def check_config(root: Path = ROOT) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--hash", metavar="TERM", help="print the blocklist line for TERM and exit")
+    parser.add_argument(
+        "--pr", action="store_true", help="check the PR text and commit messages from the environment"
+    )
     args = parser.parse_args(argv)
 
     if args.hash:
@@ -181,7 +242,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     blocked = load_blocklist()
-    errors = check_content(ROOT, tracked_files(), blocked) + check_config()
+    if args.pr:
+        errors = check_pr(dict(os.environ), blocked)
+    else:
+        errors = check_content(ROOT, tracked_files(), blocked) + check_config()
     for error in errors:
         print(f"::error::{error}" if "GITHUB_ACTIONS" in os.environ else error)
     if errors:
