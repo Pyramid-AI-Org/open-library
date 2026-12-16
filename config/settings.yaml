@@ -3,7 +3,7 @@
 # Each source has a label and shared settings that pages inherit.
 
 http:
-  user_agent: "OpenLibraryCrawler/0.1 (+https://github.com/<your-org>/<your-repo>)"
+  user_agent: "OpenLibraryCrawler/0.1 (+https://github.com/Pyramid-AI-Org/open-library)"
   timeout_seconds: 60
   max_retries: 3
 
