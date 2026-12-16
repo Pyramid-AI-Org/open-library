@@ -1,0 +1,116 @@
+# Contributing to Open Library
+
+Open Library is a public catalogue of Hong Kong and Singapore government
+documents. Its crawlers visit official websites and record where each document
+lives: its URL, title and a little metadata. Contributions of new sources, fixes
+for broken crawlers and corrections to the catalogue are all welcome.
+
+You do not need to write code to help. If a regulator, circular or code of
+practice is missing, or a listed document is out of date, open an issue with
+the form for it.
+
+## What belongs here
+
+**In scope**
+
+- Crawlers for **public** government, statutory and regulatory websites in
+  Hong Kong and Singapore.
+- Lists of public document URLs (PDF, Word, Excel and web pages) with their
+  titles and dates.
+- Scope files (`sources/*/scope.yaml`) that explain what a source collects
+  and why.
+- Fixes to the crawlers, the tests, the viewer in `docs/` and the
+  documentation.
+
+**Out of scope**
+
+- **Processing the documents.** Downloading, OCR, text extraction, chunking,
+  embedding and search all happen outside this repository. Crawlers here
+  record URLs and metadata only.
+- **Anything that is not freely public:** pages behind a login, paywall or
+  licence, proprietary standards, and private or personal files.
+- **Getting around a block.** If a site answers with a bot challenge, a
+  CAPTCHA or a `403`, or its `robots.txt` disallows the pages, the source is
+  disabled and the reason is recorded. See [SECURITY.md](SECURITY.md).
+- **Client or customer attribution.** Do not say who asked for a source or
+  who uses it. Describe a source by what it is ("Cap 123 Buildings Ordinance
+  PDFs"), not by who wanted it.
+- **Internal references.** Do not mention private repositories, internal
+  ticket numbers or internal services. CI checks for these; see
+  [The hygiene check](#the-hygiene-check).
+
+## Adding a source
+
+1. **Look at the site.** Find how its pages are listed (sitemap, index pages,
+   a JSON endpoint) and check its `robots.txt`.
+2. **Write a scope file** at `sources/<hk|sg>-<source>/scope.yaml`, following
+   the existing ones and [onboarding-pattern.md](onboarding-pattern.md). It
+   says what will be collected, what is left out and why. A maintainer reviews
+   the scope before the crawler, and sets `status: approved`.
+3. **Configure the crawler** under `crawlers.<source>` in
+   [config/settings.yaml](config/settings.yaml) (Hong Kong) or
+   [config/settings.sg.yaml](config/settings.sg.yaml) (Singapore). Most
+   sources need no new code: reuse a shared crawler in `crawlers/common/`
+   (`spider`, `sitemap`, `isomer`, `document_list` and others). Write a
+   module under `crawlers/<source>/` only when the site needs it.
+4. **Add an offline test** in `tests/` that runs the crawler against saved
+   copies of the pages, so it does not depend on the live site.
+5. **Run it locally** and check the output (see below).
+
+## Running the tests
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r crawlers/requirements.txt pytest
+
+python -m pytest tests -q              # every offline test
+python scripts/check_hygiene.py        # the check CI runs on each PR
+```
+
+The tests never touch the network. To try a crawler against the live site:
+
+```bash
+python main.py --crawler <source>.<crawler> --out ./local-data
+```
+
+The URLs it found are in `local-data/latest/urls.jsonl`. Git already ignores
+`local-data/`.
+
+## The hygiene check
+
+Every pull request runs `scripts/check_hygiene.py`. It fails when the files,
+the PR title, the description, the branch name or a commit message contain:
+
+- a term from the blocklist (client names, internal ticket IDs, private
+  repository or service names), which is stored as hashes so the list does
+  not reveal them;
+- something that looks like a password, token or key;
+- a settings or scope file that does not parse or misses required keys.
+
+If it flags something, remove or reword it. Never commit secrets: CI does not
+need any.
+
+## Pull requests
+
+- Keep each PR to one source or one fix.
+- Describe what changed and how you checked it. The PR template lists what
+  reviewers look for.
+- CI must pass, and a maintainer must approve, before merging.
+
+## How the catalogue is used
+
+The daily crawl publishes the catalogue to the `data` branch as
+`data/latest/urls.jsonl` (Singapore: `data/sg/latest/urls.jsonl`), and the
+viewer at <https://open-library.pyramid-ai.com/> displays it.
+
+Anyone may use the catalogue under its licence. Each downstream user decides
+for itself which sources to take in and how. Adding a source here does not
+add it to anyone else's system, and removing one does not delete anything
+they already hold.
+
+## Licence
+
+By contributing, you agree that your contribution is licensed under the
+licences in [NOTICE](NOTICE): the Apache License 2.0 for code and CC BY 4.0
+for catalogue data.
