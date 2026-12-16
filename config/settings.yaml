@@ -119,8 +119,7 @@ crawlers:
     max_total_records: 50000
     pages:
       legislation:
-        # [2026-11-23] PAI-1741: Ordinances and subsidiary legislation this department administers.
-        ticket: PAI-1741
+        # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -280,8 +279,7 @@ crawlers:
     content_element_id: "content"
     pages:
       legislation:
-        # [2026-11-23] PAI-1741: Cap 121. Cap 123 is bd.buildings_ordinance; Caps 502/572/636 are fsd.fire_safety_legislation.
-        ticket: PAI-1741
+        # [2026-11-23] Cap 121. Cap 123 is bd.buildings_ordinance; Caps 502/572/636 are fsd.fire_safety_legislation.
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -299,7 +297,7 @@ crawlers:
         # reach. Signed duplicates and zipped superseded editions are
         # excluded: they carry no text the current version does not.
         page_urls:
-          # [2026-11-23] PAI-1741: ordinance guidance pages not crawled before.
+          # [2026-11-23] Ordinance guidance pages not crawled before.
           - "https://www.bd.gov.hk/en/resources/legal-matters/index.html"
           - "https://www.bd.gov.hk/en/resources/codes-and-references/practice-notes-and-circular-letters/index_circulars.html"
           - "https://www.bd.gov.hk/en/resources/codes-and-references/codes-and-design-manuals/bmg.html"
@@ -451,14 +449,13 @@ crawlers:
           - "https://www.bd.gov.hk/en/resources/codes-and-references/notices-and-reports/index_reports.html"
           - "https://www.bd.gov.hk/en/resources/codes-and-references/notices-and-reports/index_CEPAS.html"
 
-      # PAI-1696: Cap 123 Buildings Ordinance family PDFs (principal + Cap 123A–Q).
+      # Cap 123 Buildings Ordinance family PDFs (principal + Cap 123A–Q).
       # Hosted on elegislation.gov.hk. The HTML index tabs (?tab=s / ?tab=m) are
       # JS shells with no statute text after the client-check gate, so they are
       # not crawled; the verified PDFs are the corpus. Cap 123D/E remain on the
-      # site (historical lift/escalator regs). Client-check is completed at
-      # pyramid-os ingest, not in this crawler.
+      # site (historical lift/escalator regs). Client-check is completed by the
+      # downstream document fetcher, not in this crawler.
       buildings_ordinance:
-        ticket: PAI-1696
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -517,7 +514,7 @@ crawlers:
             title: Building (Construction) Regulation (Cap 123Q)
             publish_date: null
 
-      # PAI-1696: Minor Works Control System family pages (item 1.17 and siblings
+      # Minor Works Control System family pages (item 1.17 and siblings
       # live under minor-works-items/). CoP MBIS/MWIS + MWGG/MWTG PDFs are already
       # covered by codes_design_manuals_* crawlers; this spider fills the HTML gap
       # and keeps pamphlet / types-table PDFs in the daily delta. BD schedule is
@@ -780,7 +777,7 @@ crawlers:
         doc_extensions: [".pdf", ".doc", ".docx", ".xls", ".xlsx"]
 
       sewage_services_charging_scheme:
-        # [2026-09-08] PAI-1037. The charging regime under the Sewage Services
+        # [2026-09-08] The charging regime under the Sewage Services
         # Ordinance (Cap. 463) — Sewage Charge, Trade Effluent Surcharge,
         # business classifications, billing, waivers, reassessment. DSD's other
         # crawlers only reach document tables under /EN/Technical_Documents/,
@@ -933,8 +930,7 @@ crawlers:
     max_total_records: 50000
     pages:
       fire_safety_legislation:
-        # [2026-11-23] PAI-1741: Caps 502, 572, 636, enforced jointly by BD and FSD.
-        ticket: PAI-1741
+        # [2026-11-23] Caps 502, 572, 636, enforced jointly by BD and FSD.
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -957,8 +953,7 @@ crawlers:
             title: 消防安全(工業建築物)條例 (Cap 636)
             publish_date: null
       legislation:
-        # [2026-11-23] PAI-1741: Ordinances and subsidiary legislation this department administers.
-        ticket: PAI-1741
+        # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -1051,7 +1046,7 @@ crawlers:
         # reach. Signed duplicates and zipped superseded editions are
         # excluded: they carry no text the current version does not.
         page_urls:
-          # [2026-11-23] PAI-1741: ordinance guidance pages not crawled before.
+          # [2026-11-23] Ordinance guidance pages not crawled before.
           - "https://www.hkfsd.gov.hk/eng/fire_protection/fs_buildings_commercial_premises_ordinance/"
           - "https://www.hkfsd.gov.hk/eng/fire_protection/fs_industrial_building/"
           - "https://www.hkfsd.gov.hk/eng/fire_protection/cert/"
@@ -1079,7 +1074,7 @@ crawlers:
         exclude_url_patterns:
           - '\d(se|ov)\.(pdf|docx?)$'
           - '\.zip$'
-          # [2026-11-23] PAI-1741: accep_eq links two lists under a doubled
+          # [2026-11-23] accep_eq links two lists under a doubled
           # path that 404s on FSD's own site.
           - '/source/licensing/source/licensing/'
         doc_extensions: [".pdf", ".doc", ".docx", ".xls", ".xlsx"]
@@ -1146,8 +1141,7 @@ crawlers:
     max_total_records: 50000
     pages:
       legislation:
-        # [2026-11-23] PAI-1741: Ordinances and subsidiary legislation this department administers.
-        ticket: PAI-1741
+        # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -1624,8 +1618,7 @@ crawlers:
     max_total_records: 50000
     pages:
       legislation:
-        # [2026-11-23] PAI-1741: Ordinances and subsidiary legislation this department administers.
-        ticket: PAI-1741
+        # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -1691,8 +1684,7 @@ crawlers:
     max_total_records: 50000
     pages:
       legislation:
-        # [2026-11-23] PAI-1741: Ordinances and subsidiary legislation this department administers.
-        ticket: PAI-1741
+        # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -1894,8 +1886,7 @@ crawlers:
     content_element_id: "content"
     pages:
       legislation:
-        # [2026-11-23] PAI-1741: Ordinances and subsidiary legislation this department administers.
-        ticket: PAI-1741
+        # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -2136,8 +2127,7 @@ crawlers:
     max_total_records: 50000
     pages:
       legislation:
-        # [2026-11-23] PAI-1741: Ordinances and subsidiary legislation this department administers.
-        ticket: PAI-1741
+        # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -3124,10 +3114,9 @@ crawlers:
     content_element_id: "content"
     pages:
       ordinance_guidance:
-        # [2026-11-23] PAI-1741: the leaflet page writes its links with
+        # [2026-11-23] The leaflet page writes its links with
         # JavaScript and the earlier wiring code editions sit outside the
         # content element, so the document sweep reaches neither.
-        ticket: PAI-1741
         document_hosts:
           - www.emsd.gov.hk
         documents:
@@ -3198,8 +3187,7 @@ crawlers:
             title: Code of Practice on Working near Electricity Supply Lines (Full Version)
             publish_date: null
       legislation:
-        # [2026-11-23] PAI-1741: Ordinances and subsidiary legislation this department administers.
-        ticket: PAI-1741
+        # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -3400,7 +3388,7 @@ crawlers:
         # reach. Signed duplicates and zipped superseded editions are
         # excluded: they carry no text the current version does not.
         page_urls:
-          # [2026-11-23] PAI-1741: ordinance guidance pages not crawled before.
+          # [2026-11-23] Ordinance guidance pages not crawled before.
           - "https://www.emsd.gov.hk/en/other_regulatory_services/cooling_towers/index.html"
           - "https://www.emsd.gov.hk/en/lifts_and_escalators_safety/publications/circulars/archived_circulars/index.html"
           - "https://www.emsd.gov.hk/en/electricity_safety/publications/general/index.html#eps"
@@ -3553,7 +3541,7 @@ crawlers:
   # ============================================================================
   # EMSD_BEEO - EMSD Building Energy Efficiency Ordinance (Codes & Guidelines)
   # Separate source (own tag) so BEEO docs can be ingested independently of the
-  # broader emsd backlog. See PAI-1097.
+  # broader emsd backlog.
   # ============================================================================
   emsd_beeo:
     label: "EMSD - Building Energy Efficiency Ordinance"
@@ -3574,7 +3562,7 @@ crawlers:
         page_url: "https://www.emsd.gov.hk/beeo/en/mibec_beeo_codtechguidelines.html"
         scope_prefix: "https://www.emsd.gov.hk/beeo/"
 
-  # PAI-1457: reviewed licensing PDF inventory. Dates remain null unless verified.
+  # Reviewed licensing PDF inventory. Dates remain null unless verified.
   fehd:
     label: Food and Environmental Hygiene Department / Liquor Licensing Board
     schedule:
@@ -3582,9 +3570,8 @@ crawlers:
       interval_days: 1
     pages:
       legislation:
-        # [2026-11-23] PAI-1741: Cap 172 and the Cap 132 subsidiary legislation. The Cap 132 principal
+        # [2026-11-23] Cap 172 and the Cap 132 subsidiary legislation. The Cap 132 principal
         # ordinance is in fsd.legislation, as the register lists it.
-        ticket: PAI-1741
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -3974,7 +3961,7 @@ crawlers:
           title: Guide to Application for Liquor Licences and Club Liquor Licences — Liquor Licensing Board
           publish_date: null
 
-  # PAI-1457: reviewed licensing PDF inventory. Dates remain null unless verified.
+  # Reviewed licensing PDF inventory. Dates remain null unless verified.
   swd:
     label: Social Welfare Department
     schedule:
@@ -3998,7 +3985,7 @@ crawlers:
           title: Code of Practice for Residential Care Homes for Persons with Disabilities — June 2024 Revised Edition (Updated October 2024)
           publish_date: null
 
-  # PAI-1457: reviewed licensing PDF inventory. Dates remain null unless verified.
+  # Reviewed licensing PDF inventory. Dates remain null unless verified.
   had:
     label: Home Affairs Department / Office of the Licensing Authority
     schedule:
@@ -4006,10 +3993,9 @@ crawlers:
       interval_days: 1
     pages:
       legislation:
-        # [2026-11-23] PAI-1741: Caps 344, 626, 349 and 7. Cap 7 is administered by the Rating and Valuation
+        # [2026-11-23] Caps 344, 626, 349 and 7. Cap 7 is administered by the Rating and Valuation
         # Department, which has no Open Library entry; it sits with HAD's
         # property-management ordinances.
-        ticket: PAI-1741
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -4106,7 +4092,7 @@ crawlers:
           title: Public Dance Hall/Dancing School Licence Application Forms and Guide — Revised December 2025
           publish_date: null
 
-  # PAI-1457: reviewed licensing PDF inventory. Dates remain null unless verified.
+  # Reviewed licensing PDF inventory. Dates remain null unless verified.
   edb:
     label: Education Bureau
     schedule:
@@ -4121,7 +4107,7 @@ crawlers:
           title: Guidelines for Extension of School Premises (For Premises Not Designed and Constructed as a School) — June 2026
           publish_date: null
 
-  # PAI-1457: reviewed licensing PDF inventory. Dates remain null unless verified.
+  # Reviewed licensing PDF inventory. Dates remain null unless verified.
   police:
     label: Hong Kong Police Force
     schedule:
@@ -4136,7 +4122,7 @@ crawlers:
           title: A Guide to the Application for a Massage Establishments Licence
           publish_date: null
 
-  # PAI-1453: approved Resources scope B, 2026-10-23.
+  # Approved Resources scope B, 2026-10-23.
   ha:
     allowed_schemes: [https]
     label: Housing Authority
@@ -4221,7 +4207,7 @@ crawlers:
         - /en/common/pdf/about-us/publications-and-statistics/asbestos-containing-materials-in-public-housing-estates/
         max_depth: 3
         min_records: 17
-      # PAI-1917: Housing Bureau PHBCS BO Reference List PDFs (EN & TC), linked from
+      # Housing Bureau PHBCS BO Reference List PDFs (EN & TC), linked from
       # the HA Resources pages via external hb.gov.hk popups and hosted on PHBCS index pages.
       bo_reference_list:
         start_urls:

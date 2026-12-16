@@ -1,4 +1,4 @@
-"""Settings-to-feed contract for PAI-1741 department legislation."""
+"""Settings-to-feed contract for department legislation."""
 from collections import Counter
 from pathlib import Path
 import re
@@ -67,7 +67,6 @@ def test_legislation_page_emits_english_and_chinese_pdfs(source_id, page):
         assert record.source_id == source_id
         assert record.source == f"{source_id}.{page}"
         assert record.meta["file_ext"] == "pdf"
-        assert record.meta["ticket"] == "PAI-1741"
         assert urlparse(record.url).hostname == "www.elegislation.gov.hk"
         assert record.publish_date is None
         assert record.name.endswith(f"(Cap {edition(record.url)[0]})")
