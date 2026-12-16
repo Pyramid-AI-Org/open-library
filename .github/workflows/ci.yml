@@ -1,30 +1,44 @@
 name: CI
 
+# Runs on pull requests from forks too, so it must never need a secret.
+# Do not switch this to pull_request_target: that event runs with the base
+# repository's secrets and write token against untrusted code.
 on:
   pull_request:
   push:
     branches:
       - main
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Basic repository check
-        run: |
-          echo "Automated check started"
-          test -f README.md
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: crawlers/requirements.txt
 
-      - name: Verify Hong Kong discovery and snapshot regression guards
-        run: |
-          python -m pip install -r crawlers/requirements.txt pytest
-          python -m pytest tests/test_ha_resources_offline.py tests/test_ha_bo_reference_list_offline.py tests/test_hkie_apsec_offline.py tests/test_licensing_inventory.py tests/test_cap123_inventory.py tests/test_legislation_inventory.py tests/test_previous_snapshot.py tests/test_regression_guardrail.py -q
+      - name: Install dependencies
+        run: python -m pip install -r crawlers/requirements.txt pytest
+
+      - name: Hygiene check (blocked terms, credentials, config shape)
+        run: python scripts/check_hygiene.py
+
+      - name: Offline tests (Hong Kong and Singapore)
+        run: python -m pytest tests -q
