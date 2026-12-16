@@ -81,8 +81,12 @@ duplicates.
 
 ## Refresh
 
-elegislation does not answer `HEAD` requests, so a consumer cannot cheaply tell
-whether a PDF changed. Compare a hash of the downloaded bytes instead.
+A consumer can check these PDFs for changes like any other file. A `HEAD`,
+after the client-check handshake, returns the PDF's ETag and no body. A matching
+stored ETag means the download can be skipped. A different ETag means the PDF
+should be downloaded again; compare its SHA-256 to tell whether the content
+actually changed. The site ignores `If-None-Match`, so compare the ETag itself.
+A URL with no stored ETag has to be downloaded once to record one.
 
 ## Checking a change
 
