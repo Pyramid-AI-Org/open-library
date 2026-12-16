@@ -16,6 +16,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import pytest
 import yaml
 
 import crawlers.common.spider as spider
@@ -76,8 +77,11 @@ def _fake_get(session, url, **kwargs):
     return SimpleNamespace(text=PAGES[url], status_code=200, headers={"Content-Type": "text/html"})
 
 
-spider.get_with_retries = _fake_get
-spider.sleep_seconds = lambda _s: None
+@pytest.fixture(autouse=True)
+def _offline(monkeypatch):
+    """Serve every fetch from PAGES, per test, and undo it afterwards."""
+    monkeypatch.setattr(spider, "get_with_retries", _fake_get)
+    monkeypatch.setattr(spider, "sleep_seconds", lambda _s: None)
 
 
 def _ctx() -> RunContext:
