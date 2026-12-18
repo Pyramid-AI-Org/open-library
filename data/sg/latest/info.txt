@@ -1,5 +1,5 @@
 Input: data-worktree/data/sg/latest/urls.jsonl
-Total records: 11245 (parse_errors=0)
+Total records: 11250 (parse_errors=0)
 
 Records by source:
 - bca.accessibility_and_universal_design: 15 (0.1%)
@@ -67,7 +67,7 @@ Records by source:
 - ura.circulars: 68 (0.6%)
 - ura.conservation: 151 (1.3%)
 - ura.development_control: 344 (3.1%)
-- ura.master_plan: 163 (1.4%)
+- ura.master_plan: 168 (1.5%)
 - wshc.advisories_and_alerts: 460 (4.1%)
 - wshc.codes_and_guidelines: 286 (2.5%)
 - wshc.practical_guidance: 358 (3.2%)
@@ -85,7 +85,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=10 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=4
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.scdf.gov.sg: 290
   - info.corenet.gov.sg: 1
@@ -131,7 +131,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=38 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=4
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.scdf.gov.sg: 151
   - info.corenet.gov.sg: 1
@@ -176,7 +176,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=3
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.scdf.gov.sg: 101
   - info.corenet.gov.sg: 1
@@ -219,7 +219,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=19 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=3
-- discovered_at_utc: 2026-11-30T06:10:33.135518+00:00 .. 2026-12-16T05:31:41.689216+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - sso.agc.gov.sg: 39
   - www.ema.gov.sg: 24
@@ -260,7 +260,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=25 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - cuge.nparks.gov.sg: 25
 - top url extensions:
@@ -290,7 +290,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=150 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=5
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - isomer-user-content.by.gov.sg: 184
   - www.ura.gov.sg: 150
@@ -333,7 +333,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=4
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - isomer-user-content.by.gov.sg: 374
   - www1.bca.gov.sg: 37
@@ -368,46 +368,46 @@ Per-source schema and validation summary:
   - declared_file_size: 193 KB (3), 299 KB (2), 148 KB (2)
 
 [ura.master_plan]
-- records: 163 | unique_urls: 163 | dup_url_hits: 0
-- issues: errors=81 warnings=20
+- records: 168 | unique_urls: 168 | dup_url_hits: 0
+- issues: errors=82 warnings=20
 - required field quality (missing/null/invalid):
   - url: missing=0 null=0 invalid=0
   - name: missing=0 null=0 invalid=0
   - discovered_at_utc: missing=0 null=0 invalid=0
-  - publish_date: missing=0 null=82 invalid=0
+  - publish_date: missing=0 null=86 invalid=0
   - source: missing=0 null=0 invalid=0
-  - meta.discovered_from: missing=81 null=0 invalid=0
+  - meta.discovered_from: missing=82 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=3
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
-  - www.ura.gov.sg: 81
-  - isomer-user-content.by.gov.sg: 80
+  - isomer-user-content.by.gov.sg: 84
+  - www.ura.gov.sg: 82
   - go.gov.sg: 2
 - top url extensions:
-  - (no_ext): 83
-  - .pdf: 80
+  - (no_ext): 84
+  - .pdf: 84
 - top-level key signatures (urls.jsonl record format):
-  - count=163 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
+  - count=168 keys=['discovered_at_utc', 'meta', 'name', 'publish_date', 'source', 'source_id', 'url']
 - meta key signatures:
-  - count=81 meta_keys=['file_ext', 'record_kind', 'sitemap_lastmod']
-  - count=80 meta_keys=['declared_file_size', 'declared_file_type', 'discovered_from', 'discovered_from_title', 'file_ext', 'record_kind', 'sitemap_lastmod']
+  - count=84 meta_keys=['declared_file_size', 'declared_file_type', 'discovered_from', 'discovered_from_title', 'file_ext', 'record_kind', 'sitemap_lastmod']
+  - count=82 meta_keys=['file_ext', 'record_kind', 'sitemap_lastmod']
   - count=2 meta_keys=['discovered_from', 'discovered_from_title', 'record_kind', 'sitemap_lastmod']
 - meta schema variants: 3
 - most common meta keys:
-  - record_kind: 163
-  - sitemap_lastmod: 163
-  - file_ext: 161
-  - discovered_from: 82
-  - discovered_from_title: 82
-  - declared_file_size: 80
-  - declared_file_type: 80
+  - record_kind: 168
+  - sitemap_lastmod: 168
+  - file_ext: 166
+  - discovered_from: 86
+  - discovered_from_title: 86
+  - declared_file_size: 84
+  - declared_file_type: 84
 - top scalar meta values (sample):
-  - discovered_from: https://www.ura.gov.sg/land-planning/master-plan/control-plans/list-of-street... (59), https://www.ura.gov.sg/land-planning/master-plan/master-plan-2025/tanjong-pag... (6), https://www.ura.gov.sg/land-planning/master-plan/master-plan-2025/themes/stre... (2)
-  - discovered_from_title: List of Street Block Plans (59), &#x27;From Dreams to Rail-ity&#x27; (6), A Cool City in a Warming World (2)
-  - record_kind: page (81), document (80), external_reference (2)
-  - sitemap_lastmod: 2026-07-20T10:10:14.489Z (60), 2026-06-05T09:46:35.961Z (7), 2026-06-04T03:23:35.903Z (3)
+  - discovered_from: https://www.ura.gov.sg/land-planning/master-plan/control-plans/list-of-street... (59), https://www.ura.gov.sg/land-planning/master-plan/master-plan-2025/tanjong-pag... (6), https://www.ura.gov.sg/land-planning/master-plan/amendments-to-master-plan/20... (4)
+  - discovered_from_title: List of Street Block Plans (59), &#x27;From Dreams to Rail-ity&#x27; (6), List of Gazetted Approved Amendments to Master Plan 2025 (4)
+  - record_kind: document (84), page (82), external_reference (2)
+  - sitemap_lastmod: 2026-07-20T10:10:14.489Z (60), 2026-06-05T09:46:35.961Z (7), 2026-12-18T01:28:52.000Z (5)
   - declared_file_size: 1.1 MB (9), 1.3 MB (7), 1.2 MB (5)
-  - declared_file_type: pdf (80)
+  - declared_file_type: pdf (84)
 
 [ura.conservation]
 - records: 151 | unique_urls: 151 | dup_url_hits: 0
@@ -420,7 +420,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=18 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=4
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - isomer-user-content.by.gov.sg: 131
   - www.ura.gov.sg: 18
@@ -464,7 +464,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=57 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=6
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - isomer-user-content.by.gov.sg: 317
   - www1.bca.gov.sg: 57
@@ -512,7 +512,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=7 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=4
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - isomer-user-content.by.gov.sg: 54
   - sso.agc.gov.sg: 9
@@ -557,7 +557,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - info.corenet.gov.sg: 12
 - top url extensions:
@@ -595,7 +595,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=3
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.lta.gov.sg: 4
   - info.corenet.gov.sg: 3
@@ -636,7 +636,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=6 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - info.corenet.gov.sg: 6
 - top url extensions:
@@ -666,7 +666,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=2 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - info.corenet.gov.sg: 2
 - top url extensions:
@@ -696,7 +696,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.lta.gov.sg: 12
   - info.corenet.gov.sg: 1
@@ -735,7 +735,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - isomer-user-content.by.gov.sg: 31
   - www.caas.gov.sg: 1
@@ -772,7 +772,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=3 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=3
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - isomer-user-content.by.gov.sg: 3
   - www.caas.gov.sg: 3
@@ -811,7 +811,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=8 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=3
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - isomer-user-content.by.gov.sg: 45
   - www1.bca.gov.sg: 8
@@ -852,7 +852,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=8 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www1.bca.gov.sg: 8
   - isomer-user-content.by.gov.sg: 7
@@ -893,7 +893,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - isomer-user-content.by.gov.sg: 333
   - www.sla.gov.sg: 1
@@ -931,7 +931,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=6 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - isomer-user-content.by.gov.sg: 11
   - www.sla.gov.sg: 6
@@ -968,7 +968,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=229 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=4
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - mom.gov.sg: 493
   - sso.agc.gov.sg: 19
@@ -1012,7 +1012,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - mom.gov.sg: 155
 - top url extensions:
@@ -1049,7 +1049,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - sso.agc.gov.sg: 31
   - mom.gov.sg: 1
@@ -1085,7 +1085,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=59 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - nparks.gov.sg: 59
 - top url extensions:
@@ -1115,7 +1115,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=111 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - nparks.gov.sg: 111
 - top url extensions:
@@ -1145,7 +1145,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=45 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - nparks.gov.sg: 45
   - www.nparks.gov.sg: 2
@@ -1185,7 +1185,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=6 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - nparks.gov.sg: 6
 - top url extensions:
@@ -1256,7 +1256,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - sso.agc.gov.sg: 14
   - www.sla.gov.sg: 1
@@ -1334,7 +1334,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=9 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - sso.agc.gov.sg: 77
   - www.caas.gov.sg: 9
@@ -1370,7 +1370,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=502 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-11-30T06:10:33.135518+00:00 .. 2026-11-30T06:10:33.135518+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.ema.gov.sg: 502
 - top url extensions:
@@ -1400,7 +1400,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=16 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.ema.gov.sg: 16
 - top url extensions:
@@ -1430,7 +1430,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=29 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-11-30T06:10:33.135518+00:00 .. 2026-11-30T06:10:33.135518+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.ema.gov.sg: 29
 - top url extensions:
@@ -1460,7 +1460,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=23 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-11-30T06:10:33.135518+00:00 .. 2026-11-30T06:10:33.135518+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.ema.gov.sg: 23
 - top url extensions:
@@ -1492,7 +1492,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=17 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-11-30T06:10:33.135518+00:00 .. 2026-12-16T05:31:41.689216+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.ema.gov.sg: 17
 - top url extensions:
@@ -1522,7 +1522,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=29 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-11-30T06:10:33.135518+00:00 .. 2026-11-30T06:10:33.135518+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.ema.gov.sg: 29
 - top url extensions:
@@ -1552,7 +1552,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=5 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-11-30T06:10:33.135518+00:00 .. 2026-11-30T06:10:33.135518+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.ema.gov.sg: 11
 - top url extensions:
@@ -1588,7 +1588,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=10 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-11-30T06:10:33.135518+00:00 .. 2026-11-30T06:10:33.135518+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.ema.gov.sg: 15
 - top url extensions:
@@ -1625,7 +1625,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=4 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-08-27T05:36:23.510685+00:00 .. 2026-08-27T05:36:23.510685+00:00
 - top url hosts:
   - www.imda.gov.sg: 24
 - top url extensions:
@@ -1697,7 +1697,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=18 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.jtc.gov.sg: 48
 - top url extensions:
@@ -1733,7 +1733,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.lta.gov.sg: 22
 - top url extensions:
@@ -1770,7 +1770,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=4 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.lta.gov.sg: 42
 - top url extensions:
@@ -1810,7 +1810,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.lta.gov.sg: 22
 - top url extensions:
@@ -1846,7 +1846,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.lta.gov.sg: 3
 - top url extensions:
@@ -2110,7 +2110,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=2178 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-08-27T05:36:16.973365+00:00 .. 2026-11-18T07:00:16.441916+00:00
 - top url hosts:
   - www.parliament.gov.sg: 2178
 - top url extensions:
@@ -2179,7 +2179,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=33 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.pub.gov.sg: 88
 - top url extensions:
@@ -2217,7 +2217,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.pub.gov.sg: 31
 - top url extensions:
@@ -2256,7 +2256,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.pub.gov.sg: 1
 - top url extensions:
@@ -2286,7 +2286,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.pub.gov.sg: 1
 - top url extensions:
@@ -2316,7 +2316,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=8 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=4
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.scdf.gov.sg: 61
 - top url extensions:
@@ -2360,7 +2360,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=3
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.scdf.gov.sg: 36
 - top url extensions:
@@ -2399,7 +2399,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=353 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.sgdi.gov.sg: 353
 - top url extensions:
@@ -2429,7 +2429,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=685 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.sgdi.gov.sg: 685
 - top url extensions:
@@ -2459,7 +2459,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=83 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=1
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.sgdi.gov.sg: 83
 - top url extensions:
@@ -2489,7 +2489,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=179 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.tal.sg: 358
 - top url extensions:
@@ -2528,7 +2528,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=230 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.tal.sg: 460
 - top url extensions:
@@ -2564,7 +2564,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=143 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.tal.sg: 286
 - top url extensions:
@@ -2602,7 +2602,7 @@ Per-source schema and validation summary:
   - source: missing=0 null=0 invalid=0
   - meta.discovered_from: missing=1 null=0 invalid=0
 - schema variation: top-level variants=1 meta variants=2
-- discovered_at_utc: 2026-12-17T05:31:45.492825+00:00 .. 2026-12-17T05:31:45.492825+00:00
+- discovered_at_utc: 2026-12-18T06:49:44.728775+00:00 .. 2026-12-18T06:49:44.728775+00:00
 - top url hosts:
   - www.ura.gov.sg: 68
 - top url extensions:
@@ -2627,10 +2627,10 @@ Per-source schema and validation summary:
   - discovered_from: https://www.ura.gov.sg/guidelines/circulars/ (67)
 
 General stats:
-- record JSON size (bytes): min=254 p50=489 mean=511.6 p95=764.0 max=1132
+- record JSON size (bytes): min=254 p50=489.0 mean=511.6 p95=764.0 max=1132
 
 Unusual records / issues:
-- error:missing_required_field: 7014
+- error:missing_required_field: 7015
 - error:null_required_field: 502
 - warning:meta_value_outlier: 214
 
