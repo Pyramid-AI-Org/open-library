@@ -67,6 +67,7 @@ SECRET_PATTERNS: dict[str, re.Pattern[str]] = {
 }
 
 SCOPE_KEYS = ("spec_version", "source_id", "jurisdiction", "label", "status", "crawlers")
+SCOPE_STATUSES = ("review", "approved", "blocked")
 SETTINGS_FOR = {"HK": "config/settings.yaml", "SG": "config/settings.sg.yaml"}
 
 
@@ -271,6 +272,27 @@ def check_config(root: Path = ROOT) -> list[str]:
             errors.append(
                 f"{rel}: source_id '{scope['source_id']}' is not in {SETTINGS_FOR[jurisdiction]}"
             )
+            continue
+        if scope.get("status") not in SCOPE_STATUSES:
+            errors.append(f"{rel}: status must be one of {', '.join(SCOPE_STATUSES)}")
+        rows = scope.get("crawlers")
+        if isinstance(rows, dict):
+            names = list(rows)
+        elif isinstance(rows, list):
+            names = [r.get("name") for r in rows if isinstance(r, dict)]
+        else:
+            names = []
+        if not names or not all(isinstance(n, str) and n for n in names):
+            errors.append(f"{rel}: 'crawlers' needs rows, each with a name")
+            continue
+        if scope.get("status") != "blocked":
+            pages = (crawlers[scope["source_id"]] or {}).get("pages") or {}
+            for name in names:
+                if name not in pages:
+                    errors.append(
+                        f"{rel}: crawler row '{name}' has no page in "
+                        f"{SETTINGS_FOR[jurisdiction]} under {scope['source_id']}"
+                    )
     return errors
 
 

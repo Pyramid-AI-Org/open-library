@@ -1,0 +1,65 @@
+name: Label pull request
+
+# Labels each pull request "low-risk/declarative" (settings, scope specs,
+# fixtures, docs only) or "crawler-code" (any Python, workflow or dependency
+# change), so reviewers can see at a glance how careful to be.
+#
+# This is the one workflow that uses pull_request_target, because labelling a
+# pull request from a fork needs a write token. It is safe only because it
+# never checks out or runs the pull request's code: it checks out the base
+# branch, asks the API for the list of changed file names, and runs the base
+# branch's own classifier on those names. Keep it that way - do not add a
+# checkout of the head ref, or any step that runs code from the pull request.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write          # labels live on the issue side of a pull request
+  pull-requests: write
+
+concurrency:
+  group: pr-label-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the base branch (not the pull request)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Apply label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          python -m pip install --quiet PyYAML
+          label=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename' \
+                  | python scripts/pr_sources.py --label)
+          echo "label: ${label:-none}"
+
+          gh label create "low-risk/declarative" --repo "$REPO" --color 0e8a16 \
+            --description "Settings, scope specs, fixtures or docs only" 2>/dev/null || true
+          gh label create "crawler-code" --repo "$REPO" --color d93f0b \
+            --description "Changes Python, workflows or dependencies" 2>/dev/null || true
+
+          for other in "low-risk/declarative" "crawler-code"; do
+            if [ "$other" != "$label" ]; then
+              gh pr edit "$PR" --repo "$REPO" --remove-label "$other" 2>/dev/null || true
+            fi
+          done
+          if [ -n "$label" ]; then
+            gh pr edit "$PR" --repo "$REPO" --add-label "$label"
+          fi

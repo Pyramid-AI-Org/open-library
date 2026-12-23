@@ -92,7 +92,7 @@ def test_a_scope_file_must_match_a_configured_source(tmp_path):
     )
     scope = (
         "spec_version: 1\nsource_id: {sid}\njurisdiction: HK\n"
-        "label: X\nstatus: review\ncrawlers: []\n"
+        "label: X\nstatus: review\ncrawlers: [{{name: x}}]\n"
     )
     (tmp_path / "sources" / "hk-abc").mkdir(parents=True)
     (tmp_path / "sources" / "hk-abc" / "scope.yaml").write_text(scope.format(sid="abc"))
@@ -102,6 +102,43 @@ def test_a_scope_file_must_match_a_configured_source(tmp_path):
     assert hygiene.check_config(tmp_path) == [
         "sources/hk-abc/scope.yaml: source_id 'nope' is not in config/settings.yaml"
     ]
+
+
+@pytest.mark.parametrize(
+    "body, error",
+    [
+        ("status: draft\ncrawlers: [{name: x}]", "status must be one of review, approved, blocked"),
+        ("status: review\ncrawlers: []", "'crawlers' needs rows, each with a name"),
+        ("status: review\ncrawlers: [{intent: x}]", "'crawlers' needs rows, each with a name"),
+        ("status: review\ncrawlers: [{name: x}, {name: y}]",
+         "crawler row 'y' has no page in config/settings.yaml under abc"),
+        ("status: approved\ncrawlers: {x: {}, y: {}}",
+         "crawler row 'y' has no page in config/settings.yaml under abc"),
+    ],
+)
+def test_scope_rows_and_status_are_checked(tmp_path, body, error):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "settings.yaml").write_text(
+        "crawlers:\n  abc:\n    label: ABC\n    pages: {x: {engine: spider}}\n"
+    )
+    (tmp_path / "sources" / "hk-abc").mkdir(parents=True)
+    (tmp_path / "sources" / "hk-abc" / "scope.yaml").write_text(
+        "spec_version: 1\nsource_id: abc\njurisdiction: HK\nlabel: X\n" + body + "\n"
+    )
+    assert hygiene.check_config(tmp_path) == [f"sources/hk-abc/scope.yaml: {error}"]
+
+
+def test_a_blocked_scope_may_name_rows_that_are_not_configured(tmp_path):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "settings.yaml").write_text(
+        "crawlers:\n  abc:\n    label: ABC\n    pages: {x: {engine: spider}}\n"
+    )
+    (tmp_path / "sources" / "hk-abc").mkdir(parents=True)
+    (tmp_path / "sources" / "hk-abc" / "scope.yaml").write_text(
+        "spec_version: 1\nsource_id: abc\njurisdiction: HK\nlabel: X\n"
+        "status: blocked\ncrawlers: [{name: later}]\n"
+    )
+    assert hygiene.check_config(tmp_path) == []
 
 
 def test_a_source_without_pages_is_rejected(tmp_path):
