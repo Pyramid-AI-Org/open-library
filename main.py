@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from crawlers.base import RunContext
+from crawlers.engines import load_crawler
 from utils.jsonio import iter_jsonl, sha256_file, write_json, write_jsonl
 from utils.schedule import (
     normalize_schedule_config,
@@ -440,8 +441,7 @@ def _run_one(
         prior_records_by_url=prior_records_by_url,
     )
 
-    mod = _load_crawler_module(module_path)
-    crawler = mod.Crawler()
+    crawler = load_crawler(settings, source_id, crawler_name)
     records = crawler.crawl(ctx)
 
     out: list[dict[str, Any]] = []

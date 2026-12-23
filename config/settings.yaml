@@ -119,6 +119,7 @@ crawlers:
     max_total_records: 50000
     pages:
       legislation:
+        engine: document_list
         # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
@@ -279,6 +280,7 @@ crawlers:
     content_element_id: "content"
     pages:
       legislation:
+        engine: document_list
         # [2026-11-23] Cap 121. Cap 123 is bd.buildings_ordinance; Caps 502/572/636 are fsd.fire_safety_legislation.
         document_hosts:
           - www.elegislation.gov.hk
@@ -456,6 +458,7 @@ crawlers:
       # site (historical lift/escalator regs). Client-check is completed by the
       # downstream document fetcher, not in this crawler.
       buildings_ordinance:
+        engine: document_list
         document_hosts:
           - www.elegislation.gov.hk
         documents:
@@ -930,6 +933,7 @@ crawlers:
     max_total_records: 50000
     pages:
       fire_safety_legislation:
+        engine: document_list
         # [2026-11-23] Caps 502, 572, 636, enforced jointly by BD and FSD.
         document_hosts:
           - www.elegislation.gov.hk
@@ -953,6 +957,7 @@ crawlers:
             title: 消防安全(工業建築物)條例 (Cap 636)
             publish_date: null
       legislation:
+        engine: document_list
         # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
@@ -1141,6 +1146,7 @@ crawlers:
     max_total_records: 50000
     pages:
       legislation:
+        engine: document_list
         # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
@@ -1618,6 +1624,7 @@ crawlers:
     max_total_records: 50000
     pages:
       legislation:
+        engine: document_list
         # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
@@ -1684,6 +1691,7 @@ crawlers:
     max_total_records: 50000
     pages:
       legislation:
+        engine: document_list
         # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
@@ -1886,6 +1894,7 @@ crawlers:
     content_element_id: "content"
     pages:
       legislation:
+        engine: document_list
         # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
@@ -2127,6 +2136,7 @@ crawlers:
     max_total_records: 50000
     pages:
       legislation:
+        engine: document_list
         # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
@@ -3114,6 +3124,7 @@ crawlers:
     content_element_id: "content"
     pages:
       ordinance_guidance:
+        engine: document_list
         # [2026-11-23] The leaflet page writes its links with
         # JavaScript and the earlier wiring code editions sit outside the
         # content element, so the document sweep reaches neither.
@@ -3187,6 +3198,7 @@ crawlers:
             title: Code of Practice on Working near Electricity Supply Lines (Full Version)
             publish_date: null
       legislation:
+        engine: document_list
         # [2026-11-23] Ordinances and subsidiary legislation this department administers.
         document_hosts:
           - www.elegislation.gov.hk
@@ -3570,6 +3582,7 @@ crawlers:
       interval_days: 1
     pages:
       legislation:
+        engine: document_list
         # [2026-11-23] Cap 172 and the Cap 132 subsidiary legislation. The Cap 132 principal
         # ordinance is in fsd.legislation, as the register lists it.
         document_hosts:
@@ -3942,6 +3955,7 @@ crawlers:
             title: 公眾娛樂場所(牌照)(費用)規例 (Cap 172E)
             publish_date: null
       licensing_guides:
+        engine: document_list
         document_hosts:
         - www.fehd.gov.hk
         documents:
@@ -3969,6 +3983,7 @@ crawlers:
       interval_days: 1
     pages:
       licensing_guides:
+        engine: document_list
         document_hosts:
         - www.swd.gov.hk
         documents:
@@ -3993,6 +4008,7 @@ crawlers:
       interval_days: 1
     pages:
       legislation:
+        engine: document_list
         # [2026-11-23] Caps 344, 626, 349 and 7. Cap 7 is administered by the Rating and Valuation
         # Department, which has no Open Library entry; it sits with HAD's
         # property-management ordinances.
@@ -4072,6 +4088,7 @@ crawlers:
             title: 物業管理服務(發牌及相關事宜)規例 (Cap 626B)
             publish_date: null
       licensing_guides:
+        engine: document_list
         document_hosts:
         - www.had.gov.hk
         - www.hadla.gov.hk
@@ -4100,6 +4117,7 @@ crawlers:
       interval_days: 1
     pages:
       licensing_guides:
+        engine: document_list
         document_hosts:
         - www.edb.gov.hk
         documents:
@@ -4115,6 +4133,7 @@ crawlers:
       interval_days: 1
     pages:
       licensing_guides:
+        engine: document_list
         document_hosts:
         - www.police.gov.hk
         documents:

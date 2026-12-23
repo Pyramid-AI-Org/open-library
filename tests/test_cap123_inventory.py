@@ -9,7 +9,8 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from crawlers.base import RunContext
-from main import _get_all_crawlers_from_settings, _load_crawler_module
+from crawlers.engines import load_crawler
+from main import _get_all_crawlers_from_settings
 
 SETTINGS = yaml.safe_load(
     Path(__file__).resolve().parents[1].joinpath("config/settings.yaml").read_text()
@@ -52,7 +53,7 @@ def test_buildings_ordinance_inventory_is_registered():
     assert ("bd", "buildings_ordinance", "bd.buildings_ordinance") in definitions
     assert ("bd", "minor_works", "bd.minor_works") in definitions
 
-    records = _load_crawler_module("bd.buildings_ordinance").Crawler().crawl(context())
+    records = load_crawler(SETTINGS, "bd", "buildings_ordinance").crawl(context())
     assert len(records) == 18
     endings = {urlparse(r.url).path.rsplit("/", 1)[-1] for r in records}
     assert endings == EXPECTED_CAPS
@@ -81,7 +82,7 @@ def test_minor_works_spider_covers_item_family_and_indexes():
 
 
 def test_document_list_records_carry_no_internal_tracking_fields():
-    records = _load_crawler_module("bd.buildings_ordinance").Crawler().crawl(context())
+    records = load_crawler(SETTINGS, "bd", "buildings_ordinance").crawl(context())
     assert all(set(r.meta) == {"file_ext", "record_kind"} for r in records)
 
 
@@ -93,7 +94,7 @@ def test_rejects_wrong_host_or_non_pdf_instead_of_publishing_bad_records():
         settings = deepcopy(SETTINGS)
         settings["crawlers"]["bd"]["pages"]["buildings_ordinance"]["documents"][0]["url"] = bad_url
         with pytest.raises(ValueError):
-            _load_crawler_module("bd.buildings_ordinance").Crawler().crawl(
+            load_crawler(settings, "bd", "buildings_ordinance").crawl(
                 RunContext(
                     "2026-11-17",
                     "2026-11-17T00:00:00Z",

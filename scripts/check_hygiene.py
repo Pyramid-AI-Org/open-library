@@ -29,6 +29,7 @@ identifier family such as ``ABC-123``, hash the prefix followed by ``-#``
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import os
 import re
@@ -39,6 +40,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from crawlers.engines import ENGINES  # noqa: E402
 BLOCKLIST = ROOT / "scripts" / "hygiene_blocklist.txt"
 
 # Third-party bundles we do not edit.
@@ -176,6 +180,45 @@ def check_pr(env: dict[str, str], blocked: set[str], root: Path = ROOT) -> list[
     return errors
 
 
+def _module_base(path: Path) -> str | None:
+    """The base class name of ``Crawler`` in a crawler module, if simple."""
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError):
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef) and node.name == "Crawler" and len(node.bases) == 1:
+            base = node.bases[0]
+            return base.id if isinstance(base, ast.Name) else None
+    return None
+
+
+def _check_pages(root: Path, rel: str, source_id: str, pages: dict) -> list[str]:
+    """Each page needs a crawler module or a known ``engine``, and they must agree."""
+    errors: list[str] = []
+    engine_classes = {cls for _module, cls in ENGINES.values()}
+    for page, cfg in pages.items():
+        where = f"{rel}: crawlers.{source_id}.pages.{page}"
+        module = root / "crawlers" / source_id / f"{page}.py"
+        engine = cfg.get("engine") if isinstance(cfg, dict) else None
+        if engine is not None and engine not in ENGINES:
+            errors.append(
+                f"{where}: unknown engine {engine!r}; use one of: {', '.join(sorted(ENGINES))}"
+            )
+            continue
+        if not module.is_file():
+            if engine is None:
+                errors.append(f"{where} needs an 'engine' or crawlers/{source_id}/{page}.py")
+            continue
+        base = _module_base(module)
+        if engine is not None and base in engine_classes and base != ENGINES[engine][1]:
+            errors.append(
+                f"{where}: engine {engine!r} does not match crawlers/{source_id}/{page}.py, "
+                f"which extends {base}"
+            )
+    return errors
+
+
 def check_config(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     settings: dict[str, dict] = {}
@@ -199,6 +242,8 @@ def check_config(root: Path = ROOT) -> list[str]:
                 errors.append(f"{rel}: crawlers.{source_id} needs a 'label'")
             if not isinstance(source.get("pages"), dict) or not source["pages"]:
                 errors.append(f"{rel}: crawlers.{source_id} needs a non-empty 'pages' mapping")
+                continue
+            errors.extend(_check_pages(root, rel, source_id, source["pages"]))
 
     for path in sorted(root.glob("sources/*/scope.yaml")):
         rel = path.relative_to(root).as_posix()
