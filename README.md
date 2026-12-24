@@ -85,9 +85,10 @@ without `--crawler` runs every source that is due, as the daily job does.
 
 - Sources are configured in [config/settings.yaml](config/settings.yaml)
   (Hong Kong) and [config/settings.sg.yaml](config/settings.sg.yaml)
-  (Singapore). Most use a shared crawler from `crawlers/common/` (a page
-  spider, a sitemap reader, a fixed document list and others); a few have
-  their own module under `crawlers/<source>/`.
+  (Singapore). Most name a shared engine with `engine:` (a page spider, a
+  sitemap reader, a fixed document list and others; see
+  [crawlers/ENGINES.md](crawlers/ENGINES.md)); a few have their own module
+  under `crawlers/<source>/`.
 - [sources/](sources/) holds a reviewable `scope.yaml` for each newer source:
   what it collects, what it leaves out and why. Some sources also have notes,
   for example [the department legislation list](sources/hk-legislation/README.md)
@@ -137,6 +138,14 @@ Workflow: [.github/workflows/crawl.yml](.github/workflows/crawl.yml)
 - Runs daily at 02:00 UTC
 - Can be manually triggered and scoped to a single crawler via `workflow_dispatch`
 - Commits generated outputs from `data/latest`, `data/archive`, and `data/archive_v2`
+
+On pull requests:
+
+- [ci.yml](.github/workflows/ci.yml) runs the hygiene check and the offline tests.
+- [pr-label.yml](.github/workflows/pr-label.yml) labels the PR
+  `low-risk/declarative` or `crawler-code`.
+- [pr-sources.yml](.github/workflows/pr-sources.yml) crawls the sources the PR
+  changes and checks the records, a sample of links, and the scope file.
 
 ## Viewer
 

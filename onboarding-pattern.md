@@ -36,8 +36,8 @@ this the right material to collect?
 
 ### Phase 1 — Recon
 
-One script, `recon_site.py`, answers the two questions everything else depends
-on: **how are the pages enumerated**, and **is the content in the HTML the
+One script, [`scripts/recon_site.py`](scripts/recon_site.py), answers the two
+questions everything else depends on: **how are the pages enumerated**, and **is the content in the HTML the
 server returns**.
 
 It fetches `robots.txt`, finds and follows the sitemap, fingerprints the
@@ -98,18 +98,24 @@ one question — **is there a usable sitemap?**
 Two engines have now covered Isomer, Adobe AEM, Sitecore and Sitefinity across
 fifteen agencies with nothing changed but YAML.
 
-A crawler module is then three lines:
+A scope row then becomes a settings page that names its engine — no Python:
 
-```python
-from crawlers.common.isomer import IsomerSectionCrawler
-
-class Crawler(IsomerSectionCrawler):
-    name = "safety_and_standards"
+```yaml
+safety_and_standards:
+  engine: sitemap
+  path_prefixes: [/safety-and-standards/]
 ```
 
-One module per scope row, even though the logic is shared — the crawler name
-lands in every record's `source` field, which is how the viewer filters and how
-a coverage regression gets traced back to a section.
+One page per scope row, even though the logic is shared — the page name lands
+in every record's `source` field, which is how the viewer filters and how a
+coverage regression gets traced back to a section. The engines and their
+settings are listed in [crawlers/ENGINES.md](crawlers/ENGINES.md).
+
+(The first sources were onboarded with a three-line module per row, a
+subclass of the engine with only `name` set. Those modules still work and an
+`engine:` label beside one must match it, but new rows need only the
+settings. A site no engine fits starts from
+[crawlers/template.py](crawlers/template.py).)
 
 The engines are where the leverage is. Neither is agency-specific: between
 them they cover any Isomer site and any site with no discovery surface at all.
@@ -118,7 +124,8 @@ modules, not a new crawler.
 
 ### Phase 4 — Verify
 
-`verify_coverage.py` reads the approved spec and a run's output and asks
+[`scripts/verify_coverage.py`](scripts/verify_coverage.py) reads the approved
+spec and a run's output and asks
 whether they agree: are the counts within tolerance, did the exclusions
 exclude, are all the hosts on the allowlist, is anything from an out-of-scope
 section present, does every record have a usable name, are the named
@@ -128,6 +135,13 @@ Tested against a deliberately broken run, it caught every planted defect: a
 missing crawler, an excluded path that leaked, a footer link collected as a
 document, a record named "Download", a duplicate URL, and a flagship document
 that had gone missing.
+
+Two more checks sit beside it. `scripts/validate_records.py` checks every
+record's shape and that its host is official, and `scripts/check_links.py`
+opens a sample of URLs and confirms a `.pdf` really is one. On a pull request
+that changes a source, CI runs all three against a live crawl of the changed
+pages, and a recorded fixture (`scripts/record_fixtures.py`) keeps the
+crawler's offline test from depending on the site.
 
 ## The BCA result — sitemap-driven
 

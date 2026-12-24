@@ -10,7 +10,8 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from crawlers.base import RunContext
-from main import _get_all_crawlers_from_settings, _load_crawler_module
+from crawlers.engines import load_crawler
+from main import _get_all_crawlers_from_settings
 
 SETTINGS = yaml.safe_load(
     Path(__file__).resolve().parents[1].joinpath("config/settings.yaml").read_text()
@@ -42,7 +43,7 @@ def crawl(source_id, page):
         source_id,
         SETTINGS["crawlers"][source_id]["label"],
     )
-    return _load_crawler_module(f"{source_id}.{page}").Crawler().crawl(ctx)
+    return load_crawler(SETTINGS, source_id, page).crawl(ctx)
 
 
 def edition(url):
