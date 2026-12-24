@@ -1,0 +1,30 @@
+Open Library
+Copyright 2026 Pyramid AI
+
+Code
+----
+The code in this repository (crawlers, scripts, tests, configuration,
+workflows and the viewer in docs/) is licensed under the Apache License,
+Version 2.0. See LICENSE.
+
+Data
+----
+The catalogue the crawlers publish (the URL lists, their metadata and the
+dated snapshots on the `data` branch) is licensed under the Creative Commons
+Attribution 4.0 International licence. See LICENSE-DATA.
+
+To credit it, use: "Open Library by Pyramid AI, licensed under CC BY 4.0,
+https://github.com/Pyramid-AI-Org/open-library".
+
+Linked documents
+----------------
+The government documents and pages the catalogue links to are not part of
+this repository and are not covered by either licence. They remain the
+property of their publishers and are subject to the publishers' own terms.
+
+Third-party code
+----------------
+docs/vendor/js-yaml.min.js   js-yaml 4.1.0, MIT licence,
+                             https://github.com/nodeca/js-yaml
+docs/vendor/xlsx.full.min.js SheetJS Community Edition, Apache License 2.0,
+                             https://sheetjs.com
