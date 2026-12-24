@@ -35,8 +35,10 @@ branch are supported. Fixes are not back-ported.
 ## How the repository protects itself
 
 - CI runs pull requests with a read-only token and no repository secrets, so
-  code from a fork cannot reach credentials. It never uses
-  `pull_request_target`.
+  code from a fork cannot reach credentials. The one workflow that uses
+  `pull_request_target`, `pr-label.yml`, needs it only to add a label: it
+  checks out the base branch, reads the list of changed file names, and never
+  runs code from the pull request. A test fails if that changes.
 - Every pull request runs `scripts/check_hygiene.py`, which fails on
   credential-like strings and blocklisted internal terms.
 - The `data` branch is written by the crawl workflows, which run on a daily
