@@ -18,6 +18,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import pytest
 import yaml
 
 import crawlers.common.isomer as isomer
@@ -39,9 +40,13 @@ def _fake_get(session, url, **kwargs):
     )
 
 
-for module in (isomer, spider):
-    module.get_with_retries = _fake_get
-    module.sleep_seconds = lambda _s: None
+@pytest.fixture(autouse=True)
+def _offline(monkeypatch):
+    """Serve every fetch from PAGES, per test, and undo it afterwards."""
+    monkeypatch.setattr(isomer, "get_with_retries", _fake_get)
+    monkeypatch.setattr(isomer, "sleep_seconds", lambda _s: None)
+    monkeypatch.setattr(spider, "get_with_retries", _fake_get)
+    monkeypatch.setattr(spider, "sleep_seconds", lambda _s: None)
 
 
 def ctx(source_id: str, label: str = "test") -> RunContext:

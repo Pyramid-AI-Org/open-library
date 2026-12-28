@@ -1,6 +1,101 @@
-# Open Library Crawlers
+# Open Library
 
-Scheduled web crawlers that write small URL metadata into a **separate `data` branch**.
+**An open catalogue of Hong Kong and Singapore government documents.**
+
+Government departments and regulators publish thousands of ordinances, codes
+of practice, circulars, guidelines and forms, spread across dozens of websites
+that change all the time. Open Library crawls those official websites every
+day and keeps one up-to-date list of where each document lives: its link,
+title, publisher and date.
+
+- **Browse it:** <https://open-library.pyramid-ai.com/> (Hong Kong) and
+  <https://open-library.pyramid-ai.com/sg/> (Singapore)
+- **Use it:** one JSON line per document, free to reuse under CC BY 4.0
+- **Improve it:** suggest a missing regulator, report an outdated document or
+  add a crawler. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+As of December 2026 the catalogue lists about 85,000 Hong Kong records from 26
+sources and 11,000 Singapore records from 17 sources.
+
+Open Library records **where** documents are. It does not copy, store or
+process the documents themselves; they stay on the publishers' websites under
+the publishers' own terms.
+
+## Use the data
+
+The latest catalogue is published on the `data` branch:
+
+| Collection | File |
+| --- | --- |
+| Hong Kong | <https://raw.githubusercontent.com/Pyramid-AI-Org/open-library/data/data/latest/urls.jsonl> |
+| Singapore | <https://raw.githubusercontent.com/Pyramid-AI-Org/open-library/data/data/sg/latest/urls.jsonl> |
+
+Each line is one record:
+
+```json
+{"url": "https://www.elegislation.gov.hk/hk/cap102!en.pdf",
+ "name": "Waterworks Ordinance (Cap 102)",
+ "source": "wsd.legislation", "source_id": "wsd",
+ "publish_date": null, "discovered_at_utc": "2026-12-21T02:13:10+00:00",
+ "meta": {"file_ext": "pdf", "record_kind": "document"}}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `url` | Where the document or page lives on the publisher's website |
+| `name` | Its title |
+| `source_id` | The publishing department or agency, e.g. `bd`, `fsd`, `bca` |
+| `source` | The crawler that found it, `<source_id>.<crawler>` |
+| `publish_date` | Publication date when the publisher states one, else `null` |
+| `discovered_at_utc` | When the crawl that found it ran |
+| `meta` | Crawler-specific extras, such as the page it was found on |
+
+```bash
+curl -sL https://raw.githubusercontent.com/Pyramid-AI-Org/open-library/data/data/latest/urls.jsonl \
+  | head -n 3
+```
+
+Daily changes and monthly snapshots are kept too; see
+[How data is stored](#how-data-is-stored). The files update once a day, so
+please poll them no more than every few minutes; the `ETag` header tells you
+whether anything changed.
+
+## Run it yourself
+
+```bash
+git clone https://github.com/Pyramid-AI-Org/open-library.git
+cd open-library
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r crawlers/requirements.txt pytest
+
+python -m pytest tests -q                    # offline tests, no network needed
+
+# Crawl one source into ./local-data (this does contact the live website)
+python main.py --crawler bd.buildings_ordinance --out ./local-data
+python main.py --crawler sla --settings config/settings.sg.yaml --out ./local-data
+```
+
+The results are in `local-data/latest/urls.jsonl`. Crawler modules are named
+by dotted path under `crawlers/` (`devb.devb_press_releases`), and a bare
+source id (`sla`) runs every crawler of that source. Running `main.py`
+without `--crawler` runs every source that is due, as the daily job does.
+
+## How it works
+
+- Sources are configured in [config/settings.yaml](config/settings.yaml)
+  (Hong Kong) and [config/settings.sg.yaml](config/settings.sg.yaml)
+  (Singapore). Most use a shared crawler from `crawlers/common/` (a page
+  spider, a sitemap reader, a fixed document list and others); a few have
+  their own module under `crawlers/<source>/`.
+- [sources/](sources/) holds a reviewable `scope.yaml` for each newer source:
+  what it collects, what it leaves out and why. Some sources also have notes,
+  for example [the department legislation list](sources/hk-legislation/README.md)
+  and [the licensing guides](sources/hk-licensing/README.md). How new
+  jurisdictions are onboarded is in [onboarding-pattern.md](onboarding-pattern.md).
+- GitHub Actions runs the crawl every day and commits the results to the
+  `data` branch. The viewer in [docs/](docs/) reads them straight from there,
+  with no backend.
 
 ## How data is stored
 
@@ -35,22 +130,6 @@ Archive v2 policy summary:
 - Source-level schedule settings are inherited by all pages under that source.
 - A manual `--crawler ...` run bypasses schedule filtering and acts as an operator override.
 
-## Running locally
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r crawlers/requirements.txt
-
-python main.py --crawler example --settings config/settings.yaml --out ./local-data
-
-# Crawler modules can also be referenced via dotted paths (subfolders under crawlers/)
-python main.py --crawler devb.devb_press_releases --settings config/settings.yaml --out ./local-data
-
-# Run all allowlisted crawlers
-python main.py --settings config/settings.yaml --out ./local-data
-```
-
 ## GitHub Actions
 
 Workflow: [.github/workflows/crawl.yml](.github/workflows/crawl.yml)
@@ -59,15 +138,16 @@ Workflow: [.github/workflows/crawl.yml](.github/workflows/crawl.yml)
 - Can be manually triggered and scoped to a single crawler via `workflow_dispatch`
 - Commits generated outputs from `data/latest`, `data/archive`, and `data/archive_v2`
 
-## Viewer (GitHub Pages)
+## Viewer
 
-A static viewer UI is available under [docs/](docs/) and is designed to be deployed with GitHub Pages.
+The static viewer in [docs/](docs/) is deployed with GitHub Pages at
+<https://open-library.pyramid-ai.com/> (Singapore at `/sg/`).
 
-- It fetches `data/latest/urls.jsonl` directly from the `data` branch (no backend).
-- It supports filtering by `source` (crawler) and by website domain, plus search, sorting, and pagination.
-- It can browse archives via `data/archive/index.json` (generated by the crawl workflow), including both legacy full archives and v2 base+delta archive entries.
-
-Deployed in: https://pyramid-ai-org.github.io/open-library/
+- It fetches `data/latest/urls.jsonl` directly from the `data` branch.
+- It filters by source and website domain, and supports search, sorting and
+  pagination.
+- It can browse archives through `data/archive/index.json`, including both
+  legacy full archives and v2 base-and-delta entries.
 
 ## Singapore library
 
@@ -161,44 +241,22 @@ python main.py --crawler sla --settings config/settings.sg.yaml --out ./local-da
 python main.py --crawler sla.circulars --settings config/settings.sg.yaml --out ./local-data # one row
 ```
 
-## Adding a new crawler
+## Contributing
 
-The reviewed licensing guide PDF inventory is documented in
-[sources/hk-licensing/README.md](sources/hk-licensing/README.md).
-The department ordinances and subsidiary legislation are in
-[sources/hk-legislation/README.md](sources/hk-legislation/README.md).
+Suggestions, fixes and new sources are welcome, including from people who do
+not write code. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Every pull
+request runs the offline tests and a hygiene check.
 
-1. Create `crawlers/<name>.py` exporting a `Crawler` class with a `.crawl(ctx)` method.
-2. Add config under `crawlers.<source>.pages.<crawler_name>` in [config/settings.yaml](config/settings.yaml).
-3. Optionally configure source-wide cadence under `crawlers.<source>.schedule`.
+To report a security problem, or if you run a website we crawl and want us to
+slow down or stop, see [SECURITY.md](SECURITY.md). The crawlers identify
+themselves, respect `robots.txt` and never get around a block.
 
-## Proof-of-concept crawler
+## Licence
 
-The `link_extract` crawler fetches a single page and extracts anchor URLs from it.
-Configure it via `crawlers.link_extract` in [config/settings.yaml](config/settings.yaml).
+- **Code:** [Apache License 2.0](LICENSE)
+- **Catalogue data:** [CC BY 4.0](LICENSE-DATA). Please credit "Open Library
+  by Pyramid AI".
+- **Linked documents:** not covered by either licence; they belong to their
+  publishers.
 
-## TODO
-
-- Singapore Code and standard https://info.corenet.gov.sg/resources/codes-and-regulations
-- Original set:
-
-| Website                       | Status    |
-| ----------------------------- | --------- |
-| https://www.info.gov.hk/gia/  | Done      |
-| https://www.directory.gov.hk/ | Done      |
-| https://www.devb.gov.hk/      | Done      |
-| https://www.archsd.gov.hk/    | Done      |
-| https://www.bd.gov.hk         | Done      |
-| https://www.cedd.gov.hk/      | Done      |
-| https://www.herbarium.gov.hk  | Done      |
-| https://www.emsd.gov.hk/      | Done      |
-| https://www.hyd.gov.hk/       | Done      |
-| https://www.legco.gov.hk/     | Published |
-| https://www.epd.gov.hk/       | Published |
-| https://www.wsd.gov.hk/       | Published |
-| https://www.dsd.gov.hk/       | Published |
-| https://www.hkfsd.gov.hk      | Published |
-| https://www.labour.gov.hk     | Published |
-| https://www.landsd.gov.hk     | Published |
-| https://www.pland.gov.hk      | Published |
-| https://www.td.gov.hk         | Published |
+See [NOTICE](NOTICE) for details.

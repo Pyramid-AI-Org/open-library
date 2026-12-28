@@ -1,0 +1,57 @@
+name: Suggest a missing regulator or document
+description: Tell us about a public government regulator, circular, code or guideline that Open Library does not list yet. No technical knowledge needed.
+title: "Missing: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. Please check the [catalogue](https://open-library.pyramid-ai.com/) first, in case it is already there.
+        Only **public** material on an **official government or regulatory website** can be added: nothing behind a login or paywall.
+  - type: dropdown
+    id: jurisdiction
+    attributes:
+      label: Where is it from?
+      options:
+        - Hong Kong
+        - Singapore
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: Which department, agency or regulator publishes it?
+      placeholder: "e.g. Buildings Department, Building and Construction Authority"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is missing?
+      options:
+        - A single document
+        - A set of documents (for example all circulars or practice notes)
+        - A whole department or regulator
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Link(s)
+      description: The web page that lists the documents, or the documents themselves. One per line.
+      placeholder: https://www.example.gov.hk/en/publications/circulars.html
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful? (optional)
+      description: What it covers and who would look for it. Please do not name clients or employers.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Check
+      options:
+        - label: The material is public, on an official government or regulatory website.
+          required: true

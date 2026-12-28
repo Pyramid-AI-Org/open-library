@@ -1,0 +1,24 @@
+name: Crawler problem
+description: A crawler fails, collects nothing, or collects the wrong pages.
+labels: ["bug"]
+body:
+  - type: input
+    id: crawler
+    attributes:
+      label: Crawler
+      description: As passed to `--crawler`, or the `source` field in urls.jsonl.
+      placeholder: bd.buildings_ordinance
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Command, log or run link
+      description: For example the `python main.py --crawler ...` command and its output, or a link to the failed workflow run. Remove any secrets.
+      render: shell
