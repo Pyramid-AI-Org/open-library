@@ -85,14 +85,14 @@ def test_the_repository_passes():
 def test_a_scope_file_must_match_a_configured_source(tmp_path):
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "settings.yaml").write_text(
-        "crawlers:\n  abc:\n    label: ABC\n    pages: {x: {}}\n"
+        "crawlers:\n  abc:\n    label: ABC\n    pages: {x: {engine: spider}}\n"
     )
     (tmp_path / "config" / "settings.sg.yaml").write_text(
-        "crawlers:\n  def:\n    label: DEF\n    pages: {x: {}}\n"
+        "crawlers:\n  def:\n    label: DEF\n    pages: {x: {engine: spider}}\n"
     )
     scope = (
         "spec_version: 1\nsource_id: {sid}\njurisdiction: HK\n"
-        "label: X\nstatus: review\ncrawlers: []\n"
+        "label: X\nstatus: review\ncrawlers: [{{name: x}}]\n"
     )
     (tmp_path / "sources" / "hk-abc").mkdir(parents=True)
     (tmp_path / "sources" / "hk-abc" / "scope.yaml").write_text(scope.format(sid="abc"))
@@ -102,6 +102,43 @@ def test_a_scope_file_must_match_a_configured_source(tmp_path):
     assert hygiene.check_config(tmp_path) == [
         "sources/hk-abc/scope.yaml: source_id 'nope' is not in config/settings.yaml"
     ]
+
+
+@pytest.mark.parametrize(
+    "body, error",
+    [
+        ("status: draft\ncrawlers: [{name: x}]", "status must be one of review, approved, blocked"),
+        ("status: review\ncrawlers: []", "'crawlers' needs rows, each with a name"),
+        ("status: review\ncrawlers: [{intent: x}]", "'crawlers' needs rows, each with a name"),
+        ("status: review\ncrawlers: [{name: x}, {name: y}]",
+         "crawler row 'y' has no page in config/settings.yaml under abc"),
+        ("status: approved\ncrawlers: {x: {}, y: {}}",
+         "crawler row 'y' has no page in config/settings.yaml under abc"),
+    ],
+)
+def test_scope_rows_and_status_are_checked(tmp_path, body, error):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "settings.yaml").write_text(
+        "crawlers:\n  abc:\n    label: ABC\n    pages: {x: {engine: spider}}\n"
+    )
+    (tmp_path / "sources" / "hk-abc").mkdir(parents=True)
+    (tmp_path / "sources" / "hk-abc" / "scope.yaml").write_text(
+        "spec_version: 1\nsource_id: abc\njurisdiction: HK\nlabel: X\n" + body + "\n"
+    )
+    assert hygiene.check_config(tmp_path) == [f"sources/hk-abc/scope.yaml: {error}"]
+
+
+def test_a_blocked_scope_may_name_rows_that_are_not_configured(tmp_path):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "settings.yaml").write_text(
+        "crawlers:\n  abc:\n    label: ABC\n    pages: {x: {engine: spider}}\n"
+    )
+    (tmp_path / "sources" / "hk-abc").mkdir(parents=True)
+    (tmp_path / "sources" / "hk-abc" / "scope.yaml").write_text(
+        "spec_version: 1\nsource_id: abc\njurisdiction: HK\nlabel: X\n"
+        "status: blocked\ncrawlers: [{name: later}]\n"
+    )
+    assert hygiene.check_config(tmp_path) == []
 
 
 def test_a_source_without_pages_is_rejected(tmp_path):
@@ -146,3 +183,34 @@ def test_commit_messages_in_the_pr_range_are_checked(tmp_path):
     assert errors[0].startswith("commit ") and errors[0].endswith(
         " message, line 3: blocklisted term"
     )
+
+
+def _settings(tmp_path, pages_yaml):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "settings.yaml").write_text(
+        "crawlers:\n  abc:\n    label: ABC\n    pages:\n" + pages_yaml
+    )
+
+
+def test_a_page_needs_an_engine_or_a_module(tmp_path):
+    _settings(tmp_path, "      plain: {start_urls: [x]}\n      listed: {engine: document_list}\n")
+    assert hygiene.check_config(tmp_path) == [
+        "config/settings.yaml: crawlers.abc.pages.plain needs an 'engine' or crawlers/abc/plain.py"
+    ]
+
+
+def test_an_unknown_engine_is_rejected(tmp_path):
+    _settings(tmp_path, "      listed: {engine: spidr}\n")
+    (error,) = hygiene.check_config(tmp_path)
+    assert "unknown engine 'spidr'" in error
+
+
+def test_an_engine_label_must_match_the_module(tmp_path):
+    _settings(tmp_path, "      walk: {engine: sitemap}\n")
+    (tmp_path / "crawlers" / "abc").mkdir(parents=True)
+    (tmp_path / "crawlers" / "abc" / "walk.py").write_text(
+        "from crawlers.common.spider import SectionSpiderCrawler\n\n\n"
+        "class Crawler(SectionSpiderCrawler):\n    name = 'walk'\n"
+    )
+    (error,) = hygiene.check_config(tmp_path)
+    assert "does not match crawlers/abc/walk.py, which extends SectionSpiderCrawler" in error

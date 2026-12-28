@@ -41,21 +41,75 @@ the form for it.
 
 ## Adding a source
 
-1. **Look at the site.** Find how its pages are listed (sitemap, index pages,
-   a JSON endpoint) and check its `robots.txt`.
+Most sources need **no Python at all**: a scope file, a few lines of settings
+and a recorded test. Each step has a script.
+
+1. **Survey the site.**
+
+   ```bash
+   python scripts/recon_site.py https://www.example.gov.hk/en/
+   ```
+
+   It checks `robots.txt` (and stops if the site disallows us), reads the
+   sitemap, recognises the platform, groups the pages into sections with a
+   document count for each, flags sections that are probably out of scope,
+   and suggests an engine.
+
 2. **Write a scope file** at `sources/<hk|sg>-<source>/scope.yaml`, following
    the existing ones and [onboarding-pattern.md](onboarding-pattern.md). It
-   says what will be collected, what is left out and why. A maintainer reviews
-   the scope before the crawler, and sets `status: approved`.
-3. **Configure the crawler** under `crawlers.<source>` in
+   says what will be collected, what is left out and why, and the counts the
+   survey measured. A maintainer reviews the scope and sets
+   `status: approved`.
+
+3. **Configure the crawler** under `crawlers.<source>.pages` in
    [config/settings.yaml](config/settings.yaml) (Hong Kong) or
-   [config/settings.sg.yaml](config/settings.sg.yaml) (Singapore). Most
-   sources need no new code: reuse a shared crawler in `crawlers/common/`
-   (`spider`, `sitemap`, `isomer`, `document_list` and others). Write a
-   module under `crawlers/<source>/` only when the site needs it.
-4. **Add an offline test** in `tests/` that runs the crawler against saved
-   copies of the pages, so it does not depend on the live site.
-5. **Run it locally** and check the output (see below).
+   [config/settings.sg.yaml](config/settings.sg.yaml) (Singapore), naming a
+   shared engine:
+
+   ```yaml
+   example:
+     label: "Example Department"
+     pages:
+       codes_of_practice:              # one page per scope row
+         engine: spider
+         start_urls: ["https://www.example.gov.hk/en/codes/index.html"]
+         allowed_path_prefixes: ["/en/codes/"]
+         max_depth: 2
+   ```
+
+   The engines are `spider`, `sitemap`, `collection_listing`, `content_pdfs`,
+   `document_list`, `json_index`, `api_index`, `server_action` and
+   `flight_payload`. [crawlers/ENGINES.md](crawlers/ENGINES.md) says when to
+   use each one and gives a real configured page to copy.
+   Only when no engine fits, copy [crawlers/template.py](crawlers/template.py)
+   to `crawlers/<source>/<page>.py` and follow the steps in it.
+
+4. **Run it and check the output.**
+
+   ```bash
+   python main.py --crawler example.codes_of_practice --out ./local-data
+   python scripts/validate_records.py local-data/latest/urls.jsonl
+   python scripts/verify_coverage.py local-data/latest/urls.jsonl sources/hk-example/scope.yaml
+   python scripts/check_links.py local-data/latest/urls.jsonl
+   ```
+
+   `validate_records.py` checks every record's fields and that each URL is
+   on a government domain, a host named in the settings, or linked from an
+   official page. `verify_coverage.py` compares the run with the scope file.
+   `check_links.py` opens a sample of the URLs and checks that a `.pdf` is
+   really a PDF. (Add `--settings config/settings.sg.yaml` to the first three
+   commands for a Singapore source.)
+
+5. **Record an offline test.**
+
+   ```bash
+   python scripts/record_fixtures.py example.codes_of_practice
+   ```
+
+   This saves the pages the crawler read under `tests/fixtures/recorded/`,
+   and `pytest` then replays them on every run with no network. Commit the
+   folder. A hand-written test can use the same replay pieces from
+   [crawlers/testing.py](crawlers/testing.py).
 
 ## Running the tests
 
@@ -86,12 +140,26 @@ the PR title, the description, the branch name or a commit message contain:
   repository or service names), which is stored as hashes so the list does
   not reveal them;
 - something that looks like a password, token or key;
-- a settings or scope file that does not parse or misses required keys.
+- a settings or scope file that does not parse or misses required keys, a
+  page with neither an `engine` nor a module, an unknown engine name, or a
+  scope row with no matching page in the settings.
 
 If it flags something, remove or reword it. Never commit secrets: CI does not
 need any.
 
 ## Pull requests
+
+Each pull request is labelled automatically:
+
+- **`low-risk/declarative`**: only settings, scope files, recorded fixtures
+  or docs changed.
+- **`crawler-code`**: Python, a workflow or a dependency changed. These get a
+  closer review.
+
+When a pull request changes a source, the **Check changed sources** job
+crawls the changed pages live and runs the record, link and coverage checks
+above. Its report is in the job summary. It is not a required check, because
+government sites sometimes block cloud servers, but a reviewer will read it.
 
 - Keep each PR to one source or one fix.
 - Describe what changed and how you checked it. The PR template lists what

@@ -1,0 +1,14 @@
+{
+  "crawler": "lta.vehicle_parking",
+  "settings": "config/settings.sg.yaml",
+  "captured_on": "2026-12-23",
+  "responses": [
+    {
+      "key": "GET https://www.lta.gov.sg/content/ltagov/en/industry_innovations/industry_matters/development_construction_specifications_resources/vehicle_parking/requirements_for_vehicle_parking_proposals.html",
+      "file": "001.html",
+      "status": 200,
+      "content_type": "text/html",
+      "sha256": "26f64b1cb879ed7dddd09b809ecc77aa47fbf9a503fb764bea9595ebf0011b35"
+    }
+  ]
+}

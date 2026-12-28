@@ -15,11 +15,11 @@
 
 - [ ] `python -m pytest tests -q` passes
 - [ ] `python scripts/check_hygiene.py` passes
-- [ ] For a source change: ran `python main.py --crawler <source>.<crawler> --out ./local-data` and checked `local-data/latest/urls.jsonl`
+- [ ] For a source change: ran `python main.py --crawler <source>.<crawler> --out ./local-data`, then `scripts/validate_records.py` and `scripts/verify_coverage.py` on `local-data/latest/urls.jsonl`
 
 ## Checklist
 
 - [ ] Every new URL is a public page or document on an official government or regulatory website: no login, paywall or personal data.
 - [ ] Nothing gets around a block: no disguised user agent, proxy, CAPTCHA solving or replayed cookies. See [SECURITY.md](https://github.com/Pyramid-AI-Org/open-library/blob/main/SECURITY.md).
-- [ ] A new source has a `sources/<hk|sg>-<source>/scope.yaml` and an offline test.
+- [ ] A new source has a `sources/<hk|sg>-<source>/scope.yaml` and an offline test (`scripts/record_fixtures.py`).
 - [ ] No client names, internal ticket numbers, private repository names or secrets in the code, the PR text or the commit messages.

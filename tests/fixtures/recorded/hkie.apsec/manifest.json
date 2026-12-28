@@ -1,0 +1,14 @@
+{
+  "crawler": "hkie.apsec",
+  "settings": "config/settings.yaml",
+  "captured_on": "2026-12-23",
+  "responses": [
+    {
+      "key": "GET https://www.hkie-st.org/library/summary-of-items-discussed-in-apsec/",
+      "file": "001.html",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "82858847fbbdff772513399ccd7d2b0cb158047c8afc5fb26c6c4cc964139464"
+    }
+  ]
+}

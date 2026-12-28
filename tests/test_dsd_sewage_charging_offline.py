@@ -94,18 +94,18 @@ def fetched(monkeypatch):
 
 
 def _run():
-    import importlib
+    from crawlers.engines import load_crawler
 
-    module = importlib.import_module("crawlers.dsd.sewage_services_charging_scheme")
+    settings = yaml.safe_load(Path("config/settings.yaml").read_text(encoding="utf-8"))
     ctx = RunContext(
         run_date_utc="2026-09-08",
         started_at_utc="2026-09-08T00:00:00+00:00",
-        settings=yaml.safe_load(Path("config/settings.yaml").read_text(encoding="utf-8")),
+        settings=settings,
         source_id="dsd",
         source_label="Drainage Services Department",
         debug=False,
     )
-    return module.Crawler().crawl(ctx)
+    return load_crawler(settings, "dsd", "sewage_services_charging_scheme").crawl(ctx)
 
 
 def _kinds(records):
