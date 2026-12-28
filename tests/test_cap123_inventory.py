@@ -1,4 +1,4 @@
-"""Settings-to-feed contract for PAI-1696 Cap 123 / Minor Works."""
+"""Settings-to-feed contract for Cap 123 / Minor Works."""
 from copy import deepcopy
 from pathlib import Path
 import sys
@@ -60,7 +60,6 @@ def test_buildings_ordinance_inventory_is_registered():
         assert record.source_id == "bd"
         assert record.source == "bd.buildings_ordinance"
         assert record.meta["file_ext"] == "pdf"
-        assert record.meta["ticket"] == "PAI-1696"
         assert urlparse(record.url).hostname == "www.elegislation.gov.hk"
         assert record.publish_date is None
     assert any("Cap 123N" in r.name for r in records)
@@ -81,9 +80,9 @@ def test_minor_works_spider_covers_item_family_and_indexes():
     assert SETTINGS["crawlers"]["bd"]["schedule"]["interval_days"] == 1
 
 
-def test_document_list_ticket_is_configurable():
+def test_document_list_records_carry_no_internal_tracking_fields():
     records = _load_crawler_module("bd.buildings_ordinance").Crawler().crawl(context())
-    assert all(r.meta["ticket"] == "PAI-1696" for r in records)
+    assert all(set(r.meta) == {"file_ext", "record_kind"} for r in records)
 
 
 def test_rejects_wrong_host_or_non_pdf_instead_of_publishing_bad_records():

@@ -1,4 +1,4 @@
-"""Housing Bureau PHBCS BO Reference List crawler (PAI-1917)."""
+"""Housing Bureau PHBCS BO Reference List crawler."""
 
 from __future__ import annotations
 

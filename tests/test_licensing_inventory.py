@@ -1,4 +1,4 @@
-"""Settings-to-feed contract for PAI-1457, with no network or paid parsing."""
+"""Settings-to-feed contract for the licensing PDF inventory, with no network or paid parsing."""
 from copy import deepcopy
 from pathlib import Path
 import sys

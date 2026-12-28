@@ -1,19 +1,17 @@
-<!-- focus: PAI-1741 HKSAR ordinances, subsidiary legislation and ordinance guidance crawl inventory -->
-<!-- use-when: operating or extending the department legislation Open Library addition -->
+<!-- focus: HKSAR ordinances, subsidiary legislation and ordinance guidance crawl inventory -->
+<!-- use-when: operating or extending the department legislation sources -->
 
-# HKSAR department legislation (PAI-1741)
+# HKSAR department legislation
 
-Adds the ordinances and subsidiary legislation that Open Library's Hong Kong
-departments administer, starting from the register "HKSAR Departments
-Ordinances and Subsidiary Legislation.docx" on PAI-1741, plus the department
-guidance documents for those ordinances. Before this, the only legislation in
-Open Library was Cap 123 (`bd.buildings_ordinance`, PAI-1696).
+The ordinances and subsidiary legislation that Open Library's Hong Kong
+departments administer, taken from a register of each department's ordinances,
+plus the department guidance documents for those ordinances. Cap 123 has its own
+list in `bd.buildings_ordinance` (see [hk-bd-cap123](../hk-bd-cap123/README.md)).
 
 Each chapter is crawled in English (`cap<N>!en.pdf`) and Traditional Chinese
 (`cap<N>!zh-Hant-HK.pdf`) from `www.elegislation.gov.hk`. Every URL returned a
 PDF through the client-check handshake on 2026-11-23. The crawler only
-registers URLs; pyramid-os ingest completes the handshake
-(`elegislation-fetch.ts`, PAI-1696).
+registers URLs; whatever downloads them must complete the handshake.
 
 ## Crawl inventory
 
@@ -64,14 +62,13 @@ probed to suffix DZ.
 
 All 322 chapters also have their Chinese edition in the same list: 645
 e-Legislation PDFs in total. The Chinese Cap 123 principal is in
-`bd.legislation`, because `bd.buildings_ordinance` is pinned to the PAI-1696
+`bd.legislation`, because `bd.buildings_ordinance` is pinned to the Cap 123
 list; both labels belong to BD.
 
 `emsd.ordinance_guidance` lists 22 EMSD documents its sweep cannot reach: the
 14 regulatory regime leaflets (links written by JavaScript) and the earlier
 wiring code editions (outside the content element). Earlier editions are titled
-"superseded"; run the Open Library maintenance review (`ol-maint`) after ingest
-so they are marked superseded rather than current.
+"superseded" so that downstream users can tell them from the current edition.
 
 Further pages added to the sweeps: BD `resources/legal-matters`, FSD
 `mini_storages` and `scaffolded_buildings`, EMSD `DCS_in_HK/guidelines_forms`.
@@ -84,20 +81,16 @@ duplicates.
 
 ## Refresh
 
-Ingest change checks cannot HEAD elegislation, so they report "changed". The
-rotation reaches each URL about every 160 days at 500 checks per run; the PDF is
-then re-downloaded and skipped when its hash is unchanged.
+A consumer can check these PDFs for changes like any other file. A `HEAD`,
+after the client-check handshake, returns the PDF's ETag and no body. A matching
+stored ETag means the download can be skipped. A different ETag means the PDF
+should be downloaded again; compare its SHA-256 to tell whether the content
+actually changed. The site ignores `If-None-Match`, so compare the ETag itself.
+A URL with no stored ETag has to be downloaded once to record one.
 
-## Publication order
+## Checking a change
 
-1. Deploy the paired pyramid-os PR (department claims for the new labels).
-2. Merge this PR.
-3. Dispatch `crawl.yml` for `bd`, `emsd`, `fsd`, `labour`, `epd`, `wsd`, `devb`,
-   `fehd`, `had`, `lands`, `pland` and `cedd`.
-4. Confirm the new URLs appear in `data/latest/urls.jsonl`.
-5. Run production `open-library-daily` with `dryRun: true` and those
-   `onlySourceIds`, then with `dryRun: false`.
-6. Run the maintenance review for the earlier wiring code editions.
-7. Verify search: Cap 406E wiring, Cap 59 factories, Cap 344 building
-   management, a Chinese query on 建築物條例, and a BD list that returns Cap 121
-   and Cap 572 but not Cap 406.
+1. Run `python -m pytest tests/test_legislation_inventory.py -q`.
+2. Run `python main.py --crawler <source> --out ./local-data` for each affected
+   source (`bd`, `emsd`, `fsd`, `labour`, `epd`, `wsd`, `devb`, `fehd`, `had`,
+   `lands`, `pland`) and confirm the URLs in `local-data/latest/urls.jsonl`.

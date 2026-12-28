@@ -8,7 +8,7 @@ and the DSD_TES / DSD_DF_COD application forms hang off these pages.
 
 DSD's other crawlers all target document tables under /EN/Technical_Documents/,
 so nothing reached this part of the site and a question about the Sewage Charge
-found nothing (PAI-1037). The tree has no sitemap and its listing is plain
+found nothing. The tree has no sitemap and its listing is plain
 navigation, so it is followed with the bounded spider engine.
 
 Note DSD spells the section two ways: the landing page sits at

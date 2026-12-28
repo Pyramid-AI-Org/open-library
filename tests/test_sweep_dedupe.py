@@ -1,4 +1,4 @@
-"""A sweep record whose URL another crawler lists is dropped (PAI-1384).
+"""A sweep record whose URL another crawler lists is dropped.
 
 The department sweeps re-read the index pages their dedicated crawlers own, so
 2,492 URLs were listed twice — DMUA 2026 under `codes_design_manuals_and_guidelines`

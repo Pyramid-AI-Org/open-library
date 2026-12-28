@@ -1,6 +1,6 @@
 """The viewer's archive dropdown must label each snapshot by its crawl date and size.
 
-PAI-1384: on 2026-10-04 the dropdown listed "2026-10-01 (0 B)". The Oct 1 crawl
+On 2026-10-04 the dropdown listed "2026-10-01 (0 B)". The Oct 1 crawl
 had run and published 85,893 rows; nothing was lost. Two things misled readers:
 
 - The first archive of a month moves the whole snapshot into the month base and
@@ -108,7 +108,7 @@ def test_mid_month_refresh_keeps_crawl_dates(tmp_path: Path):
 
 
 def test_a_recrawl_that_changes_nothing_adds_nothing(tmp_path: Path):
-    """PAI-1384: deltas were near-full copies because every record carries the
+    """Deltas were near-full copies because every record carries the
     run's discovered_at_utc. A re-crawl of the same records is an empty delta,
     and a real change (here a renamed document) is still recorded."""
     _publish_latest(tmp_path, "2026-09-30", rows=5)
