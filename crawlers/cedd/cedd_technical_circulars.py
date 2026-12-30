@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlparse
+import re
+from urllib.parse import unquote, urljoin, urlparse
 
 import requests
 
@@ -19,28 +21,64 @@ def _is_pdf_url(url: str) -> bool:
     return path.endswith(".pdf")
 
 
-def _publish_date_from_circular_no(circular_no: str | None) -> str | None:
+_YMD_RE = re.compile(r"(?<!\d)((?:19|20)\d{2})[_-](\d{2})[_-](\d{2})(?!\d)")
+_YYMMDD_RE = re.compile(r"(?:^|[-_\s])(\d{2})(\d{2})(\d{2})(?=$|[-_\s.(])")
+
+
+def _circular_year(circular_no: str | None) -> int | None:
     text = _clean_text(circular_no)
     if not text:
         return None
-
-    month_text, sep, year_text = text.partition("/")
-    if not sep:
+    _, sep, year_text = text.partition("/")
+    if not sep or not year_text.isdigit():
         return None
-    if not month_text.isdigit() or not year_text.isdigit():
-        return None
-
-    month = int(month_text)
     year = int(year_text)
-    if not (1000 <= year <= 9999):
+    return year if 1900 <= year <= 2100 else None
+
+
+def _valid_iso_date(year: int, month: int, day: int) -> str | None:
+    try:
+        return date(year, month, day).isoformat()
+    except ValueError:
         return None
 
-    # Historical circular numbers can be serial_no/year (e.g., 26/2004).
-    # For non-month serial numbers, keep year and fall back to January.
-    if not (1 <= month <= 12):
-        month = 1
 
-    return f"{year:04d}-{month:02d}-01"
+def _publish_date_from_filename(
+    url: str,
+    circular_no: str | None = None,
+) -> str | None:
+    """Extract an exact issue date embedded in a CEDD circular PDF filename.
+
+    CEDD circular numbers use ``serial/year`` (e.g. ``03/2023`` is the 3rd
+    circular of 2023, not March 2023), so we must never derive a month from
+    the circular number. Many CEDD PDF filenames carry the actual issue date
+    as ``YYYY_MM_DD`` (e.g. ``--2023_06_12.pdf``) or ``YYMMDD`` (e.g.
+    ``_200630.pdf``, ``-240305``, ``250313_CEDD``). When no date is present in
+    the filename, return ``None`` rather than fabricating a day/month.
+    """
+    path = unquote(urlparse(url).path or "")
+    filename = path.rsplit("/", 1)[-1]
+    stem = re.sub(r"\.pdf$", "", filename, flags=re.IGNORECASE)
+    circ_year = _circular_year(circular_no)
+
+    for match in _YMD_RE.finditer(stem):
+        year, month, day = int(match.group(1)), int(match.group(2)), int(match.group(3))
+        if circ_year is not None and not (circ_year - 1 <= year <= circ_year + 5):
+            continue
+        iso = _valid_iso_date(year, month, day)
+        if iso:
+            return iso
+
+    for match in _YYMMDD_RE.finditer(stem):
+        yy, month, day = int(match.group(1)), int(match.group(2)), int(match.group(3))
+        year = 2000 + yy if yy < 80 else 1900 + yy
+        if circ_year is not None and not (circ_year <= year <= circ_year + 1):
+            continue
+        iso = _valid_iso_date(year, month, day)
+        if iso:
+            return iso
+
+    return None
 
 
 @dataclass(frozen=True)
@@ -261,7 +299,12 @@ class Crawler:
                 continue
             seen.add(abs_url)
 
-            publish_date = _publish_date_from_circular_no(row.circular_no)
+            publish_date = _publish_date_from_filename(abs_url, row.circular_no)
+            meta: dict[str, object] = {
+                "discovered_from": page_url,
+            }
+            if row.circular_no:
+                meta["circular_no"] = row.circular_no
 
             out.append(
                 ctx.make_record(
@@ -270,9 +313,7 @@ class Crawler:
                     discovered_at_utc=ctx.started_at_utc,
                     publish_date=publish_date,
                     source=self.name,
-                    meta={
-                        "discovered_from": page_url,
-                    },
+                    meta=meta,
                 )
             )
 
